@@ -17,9 +17,21 @@
         <header class="page-header">
             <a th:href="@{/home}" class="btn-return" aria-label="Voltar para a página inicial" title="Voltar">
                 <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                <span>Início</span>
             </a>
             <p class="page-description">Consulte os alunos e os cursos aos quais estão vinculados.</p>
         </header>
+        <form class="toolbar" method="get" th:action="@{/alunos/alunos-por-curso}">
+            <input type="text" name="q" th:value="${q}" placeholder="Buscar por aluno ou curso">
+            <select name="cursoId">
+                <option value="">Todos os cursos</option>
+                <option th:each="c : ${cursos}" th:value="${c.idCurso}" th:text="${c.nomeCurso}" th:selected="${cursoId != null and cursoId == c.idCurso}"></option>
+            </select>
+            <input type="hidden" name="sort" th:value="${sort}">
+            <input type="hidden" name="dir" th:value="${dir}">
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+            <a class="btn btn-ghost" th:href="@{/alunos/alunos-por-curso}">Limpar</a>
+        </form>
         <section class="table-card" aria-labelledby="table-heading">
             <div class="table-summary">
                 <h2 id="table-heading">Alunos vinculados a cursos</h2>
@@ -27,7 +39,12 @@
             </div>
             <div class="table-scroll">
                 <table class="report-table" aria-labelledby="table-heading">
-                    <thead><tr><th scope="col">Aluno</th><th scope="col">Curso</th></tr></thead>
+                    <thead>
+                    <tr>
+                        <th scope="col"><a class="sort-link" role="button" th:classappend="${sort == 'nomeAluno'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/alunos/alunos-por-curso(q=${q}, cursoId=${cursoId}, sort='nomeAluno', dir=${sort == 'nomeAluno' and dir == 'asc' ? 'desc' : 'asc'})}">Aluno <i class="fas" th:classappend="${sort != 'nomeAluno'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                        <th scope="col"><a class="sort-link" role="button" th:classappend="${sort == 'curso.nomeCurso'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/alunos/alunos-por-curso(q=${q}, cursoId=${cursoId}, sort='curso.nomeCurso', dir=${sort == 'curso.nomeCurso' and dir == 'asc' ? 'desc' : 'asc'})}">Curso <i class="fas" th:classappend="${sort != 'curso.nomeCurso'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                    </tr>
+                    </thead>
                     <tbody>
                         <tr th:each="aluno : ${alunos}">
                             <td th:text="${aluno.nomeAluno}"></td>
@@ -36,7 +53,7 @@
                         <tr th:if="${#lists.isEmpty(alunos)}">
                             <td colspan="2" class="empty-state">
                                 <i class="fas fa-users" aria-hidden="true"></i>
-                                <strong>Nenhum registro encontrado</strong>
+                                <strong th:text="${filtrado} ? 'Nenhum registro encontrado com esses filtros' : 'Nenhum registro encontrado'">Nenhum registro encontrado</strong>
                                 <p>Cadastre alunos e vincule-os a um curso para exibi-los nesta lista.</p>
                             </td>
                         </tr>

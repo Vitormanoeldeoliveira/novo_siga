@@ -20,14 +20,12 @@
           enctype="multipart/form-data" novalidate>
         <input type="hidden" name="idProfessor" th:field="*{idProfessor}">
 
-        <div class="cards-wrapper">
-            <!-- LADO ESQUERDO: APENAS A FOTO CENTRALIZADA -->
-            <div class="card-face card-photo-only">
+        <div class="card-single profile-card">
+            <div class="profile-banner">
                 <label for="fotoInput" class="photo-upload-zone" title="Clique para selecionar a foto"
                        th:classappend="${professor.fotoProfessor != null} ? 'has-photo' : ''">
                     <div class="photo-placeholder" id="placeholderContent">
                         <i class="fas fa-camera photo-camera-icon"></i>
-                        <div>Adicionar Foto</div>
                     </div>
                     <img id="imagePreview" alt="Foto do Professor"
                          th:if="${professor.fotoProfessor != null}"
@@ -35,11 +33,13 @@
                     <img id="imagePreview" alt="Foto do Professor" th:unless="${professor.fotoProfessor != null}">
                 </label>
                 <input type="file" id="fotoInput" name="foto" accept="image/*" onchange="previewImage(event)">
+                <div class="profile-banner-copy">
+                    <strong>Foto do professor</strong>
+                    <span>Clique no círculo para enviar uma imagem.</span>
+                </div>
             </div>
 
-            <!-- LADO DIREITO: DADOS DO PROFESSOR -->
-            <div class="card-face card-fields-container">
-                <div class="fields-group-full">
+            <div class="fields-group-full">
 
                     <!-- Linha: Nome -->
                     <div class="field-box">
@@ -103,7 +103,6 @@
                         </div>
                     </div>
 
-                </div>
             </div>
         </div>
 

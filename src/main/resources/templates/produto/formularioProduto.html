@@ -24,14 +24,12 @@
           novalidate>
         <input type="hidden" name="idProduto" th:field="*{idProduto}"/>
 
-        <div class="cards-wrapper">
-            <!-- LADO ESQUERDO: APENAS A FOTO CENTRALIZADA -->
-            <div class="card-face card-photo-only">
+        <div class="card-single profile-card product-card">
+            <div class="profile-banner">
                 <label for="fotoInput" class="photo-upload-zone" title="Clique para selecionar uma imagem"
                        th:classappend="${produto.fotoProduto != null} ? 'has-photo' : ''">
                     <div class="photo-placeholder" id="placeholderContent">
                         <i class="fas fa-camera photo-camera-icon"></i>
-                        <div>Adicionar Foto</div>
                     </div>
                     <img id="photoPreview" alt="Foto do Produto"
                          th:if="${produto.fotoProduto != null}"
@@ -43,11 +41,13 @@
                        name="foto"
                        accept="image/*"
                        onchange="previewImage(event)"/>
+                <div class="profile-banner-copy">
+                    <strong>Imagem do produto</strong>
+                    <span>Clique no quadro para enviar uma foto.</span>
+                </div>
             </div>
 
-            <!-- LADO DIREITO: DADOS DO PRODUTO -->
-            <div class="card-face card-fields-container">
-                <div class="fields-group-full">
+            <div class="fields-group-full">
 
                     <!-- Descrição -->
                     <div class="field-box">
@@ -64,6 +64,7 @@
                         </div>
                     </div>
 
+                    <div class="form-row-2">
                     <!-- Marca -->
                     <div class="field-box">
                         <label for="marcaProduto">Marca</label>
@@ -93,6 +94,7 @@
                             <span th:each="err : ${#fields.errors('modeloProduto')}" th:text="${err}"></span>
                         </div>
                     </div>
+                    </div>
 
                     <!-- Valor -->
                     <div class="field-box">
@@ -109,7 +111,6 @@
                         </div>
                     </div>
 
-                </div>
             </div>
         </div>
 

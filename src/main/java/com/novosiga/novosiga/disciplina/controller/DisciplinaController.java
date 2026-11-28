@@ -5,6 +5,7 @@ import com.novosiga.novosiga.disciplina.entity.Disciplina;
 import com.novosiga.novosiga.professor.entity.Professor;
 import com.novosiga.novosiga.curso.service.CursoService;
 import com.novosiga.novosiga.disciplina.service.DisciplinaService;
+import com.novosiga.novosiga.support.Ordenacao;
 import com.novosiga.novosiga.professor.service.ProfessorService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,9 +49,25 @@ public class DisciplinaController {
 
     // Método para listar uma disciplina
     @GetMapping("/listar")
-    public String listar(Model model) {
-        List<Disciplina> disciplinas = disciplinaService.findAll();
-        model.addAttribute("disciplinas", disciplinas);
+    public String listar(@RequestParam(required = false) String q,
+                         @RequestParam(required = false) String professorId,
+                         @RequestParam(required = false) String cursoId,
+                         @RequestParam(required = false) String sort,
+                         @RequestParam(required = false) String dir,
+                         Model model) {
+        Integer idProfessor = Ordenacao.inteiro(professorId);
+        Integer idCurso = Ordenacao.inteiro(cursoId);
+        String campo = Ordenacao.campo(sort, "nomeDisciplina", DisciplinaService.CAMPOS);
+        String sentido = Ordenacao.direcao(dir, "asc");
+        model.addAttribute("disciplinas", disciplinaService.buscar(q, idProfessor, idCurso, campo, sentido));
+        model.addAttribute("professores", professorService.listarParaFiltro());
+        model.addAttribute("cursos", cursoService.listarParaFiltro());
+        model.addAttribute("q", Ordenacao.texto(q));
+        model.addAttribute("professorId", idProfessor);
+        model.addAttribute("cursoId", idCurso);
+        model.addAttribute("sort", campo);
+        model.addAttribute("dir", sentido);
+        model.addAttribute("filtrado", !Ordenacao.texto(q).isEmpty() || idProfessor != null || idCurso != null);
         return "disciplina/listarDisciplinas";
     }
 

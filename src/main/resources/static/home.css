@@ -1,114 +1,134 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-}
-
-body {
-    background-color: #ffffff;
-    color: #1a1a1a;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 60px 24px 40px;
-    margin-left: var(--sidebar-offset);
-}
-
-/* Grelha com 2 colunas lado a lado */
-.cards-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+.home {
     width: 100%;
-    max-width: 950px; /* Largura ideal para 2 colunas com cards encorpados */
+    max-width: 1120px;
+    margin: 0 auto;
 }
 
-.card {
+.home-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 22px;
+    padding: 8px 4px 4px;
+}
+
+.home-kicker {
+    margin: 0 0 6px;
+    color: #c4161c;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.home-hero h2 {
+    margin: 0;
+    color: #1c2833;
+    font-size: clamp(1.7rem, 2.4vw, 2.15rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+}
+
+.home-hero p {
+    margin: 8px 0 0;
+    max-width: 460px;
+    color: #667685;
+    font-size: 1.02rem;
+    line-height: 1.45;
+}
+
+.home .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    max-width: none;
+}
+
+.home .card {
     min-width: 0;
+    min-height: 196px;
     background: #ffffff;
-    border: 1px solid #d5dee6;
-    border-radius: 14px;
-    padding: 20px;
+    border: 1px solid #e3e9ef;
+    border-radius: 18px;
+    padding: 18px;
     text-decoration: none;
     color: inherit;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 14px;
+    box-shadow: 0 10px 24px rgba(28, 40, 51, 0.04);
     transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
-.card:hover {
-    border-color: #b7c4ce;
-    box-shadow: 0 10px 24px rgba(36, 48, 56, 0.08);
+.home .card:hover {
+    border-color: #d3dbe3;
+    box-shadow: 0 16px 32px rgba(28, 40, 51, 0.08);
     transform: translateY(-2px);
 }
 
-.icon-wrap {
+.home .icon-wrap {
     width: 42px;
     height: 42px;
-    border-radius: 10px;
-    background: #f4f7f9;
-    color: #405060;
+    border-radius: 13px;
+    background: #fdecee;
+    color: #c4161c;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1rem;
 }
 
-.card-copy {
+.home .card-copy {
     display: flex;
     flex-direction: column;
     gap: 6px;
     min-width: 0;
-    max-width: 100%;
 }
 
-.card-title,
-.card-text {
-    display: block;
-    max-width: 100%;
-    overflow-wrap: break-word;
-}
-
-.card-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #405060;
+.home .card-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #1c2833;
     letter-spacing: -0.02em;
 }
 
-.card-text {
-    font-size: 0.95rem;
-    line-height: 1.45;
-    color: #6d7c89;
+.home .card-text {
+    font-size: 0.92rem;
+    line-height: 1.4;
+    color: #667685;
 }
 
-.card-action {
+.home .card-action {
+    margin-top: auto;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     font-weight: 700;
-    color: #405060;
-    border-bottom: 2px solid #a80810;
-    padding-bottom: 1px;
+    color: #1c2833;
 }
 
-.card-action i {
-    font-size: 0.78rem;
+.home .card-action i {
+    font-size: 0.75rem;
+    transition: transform 0.15s ease;
 }
 
-.card:hover .card-action {
-    gap: 12px;
+.home .card:hover .card-action i {
+    transform: translateX(3px);
 }
 
-/* Responsividade para telas menores */
+@media (max-width: 1100px) {
+    .home .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 700px) {
-    .cards-grid {
+    .home .cards-grid {
         grid-template-columns: 1fr;
     }
 }

@@ -3,8 +3,6 @@ package com.novosiga.novosiga.produto.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.web.SortDefault;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -13,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.novosiga.novosiga.produto.model.Produto;
 import com.novosiga.novosiga.produto.service.ProdutoService;
+import com.novosiga.novosiga.support.Ordenacao;
 
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -55,13 +54,19 @@ public class ProdutoController {
     public String listar(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String marca,
-            @SortDefault(sort = "descricaoProduto") Sort sort,
+            @RequestParam(required = false) String sort,
+            @RequestParam(required = false) String dir,
             Model model) {
-        List<Produto> produtos = produtoService.buscar(q, marca, sort);
+        String campo = Ordenacao.campo(sort, "descricaoProduto", ProdutoService.CAMPOS);
+        String sentido = Ordenacao.direcao(dir, "asc");
+        List<Produto> produtos = produtoService.buscar(q, marca, campo, sentido);
         model.addAttribute("produtos", produtos);
         model.addAttribute("marcas", produtoService.findMarcas());
-        model.addAttribute("q", q);
-        model.addAttribute("marca", marca);
+        model.addAttribute("q", Ordenacao.texto(q));
+        model.addAttribute("marca", Ordenacao.texto(marca));
+        model.addAttribute("sort", campo);
+        model.addAttribute("dir", sentido);
+        model.addAttribute("filtrado", !Ordenacao.texto(q).isEmpty() || !Ordenacao.texto(marca).isEmpty());
         return "produto/listarProdutos";
     }
 

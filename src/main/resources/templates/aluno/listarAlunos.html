@@ -21,11 +21,29 @@
     <div class="page-header">
         <a th:href="@{/home}" class="btn-return" title="Voltar para a Home">
             <i class="fas fa-arrow-left"></i>
+            <span>Início</span>
         </a>
         <a href="/alunos/criar" class="btn-add" title="Cadastrar Novo Aluno">
             <i class="fas fa-plus"></i>
+            <span>Novo aluno</span>
         </a>
     </div>
+
+    <form class="toolbar" method="get" th:action="@{/alunos/listar}">
+        <input type="text" name="q" th:value="${q}" placeholder="Buscar por nome, endereço, bairro, cidade, CEP, telefone, CPF ou curso">
+        <select name="estado">
+            <option value="">Todos os estados</option>
+            <option th:each="uf : ${estados}" th:value="${uf}" th:text="${uf}" th:selected="${estado == uf}"></option>
+        </select>
+        <select name="cursoId">
+            <option value="">Todos os cursos</option>
+            <option th:each="c : ${cursos}" th:value="${c.idCurso}" th:text="${c.nomeCurso}" th:selected="${cursoId != null and cursoId == c.idCurso}"></option>
+        </select>
+        <input type="hidden" name="sort" th:value="${sort}">
+        <input type="hidden" name="dir" th:value="${dir}">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <a class="btn btn-ghost" th:href="@{/alunos/listar}">Limpar</a>
+    </form>
 
     <!-- Tabela estilizada -->
     <div class="table-card">
@@ -33,15 +51,15 @@
             <thead>
             <tr>
                 <th style="width: 70px;">Foto</th>
-                <th>Nome</th>
-                <th>Endereço</th>
-                <th>Bairro</th>
-                <th>Cidade</th>
-                <th>Estado</th>
-                <th>CEP</th>
-                <th>Telefone</th>
-                <th>CPF</th>
-                <th>Curso</th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'nomeAluno'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/alunos/listar(q=${q}, estado=${estado}, cursoId=${cursoId}, sort='nomeAluno', dir=${sort == 'nomeAluno' and dir == 'asc' ? 'desc' : 'asc'})}">Nome <i class="fas" th:classappend="${sort != 'nomeAluno'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'enderecoAluno'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/alunos/listar(q=${q}, estado=${estado}, cursoId=${cursoId}, sort='enderecoAluno', dir=${sort == 'enderecoAluno' and dir == 'asc' ? 'desc' : 'asc'})}">Endereço <i class="fas" th:classappend="${sort != 'enderecoAluno'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'bairroAluno'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/alunos/listar(q=${q}, estado=${estado}, cursoId=${cursoId}, sort='bairroAluno', dir=${sort == 'bairroAluno' and dir == 'asc' ? 'desc' : 'asc'})}">Bairro <i class="fas" th:classappend="${sort != 'bairroAluno'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'cidadeAluno'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/alunos/listar(q=${q}, estado=${estado}, cursoId=${cursoId}, sort='cidadeAluno', dir=${sort == 'cidadeAluno' and dir == 'asc' ? 'desc' : 'asc'})}">Cidade <i class="fas" th:classappend="${sort != 'cidadeAluno'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'estadoAluno'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/alunos/listar(q=${q}, estado=${estado}, cursoId=${cursoId}, sort='estadoAluno', dir=${sort == 'estadoAluno' and dir == 'asc' ? 'desc' : 'asc'})}">Estado <i class="fas" th:classappend="${sort != 'estadoAluno'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'cepAluno'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/alunos/listar(q=${q}, estado=${estado}, cursoId=${cursoId}, sort='cepAluno', dir=${sort == 'cepAluno' and dir == 'asc' ? 'desc' : 'asc'})}">CEP <i class="fas" th:classappend="${sort != 'cepAluno'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'telefoneAluno'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/alunos/listar(q=${q}, estado=${estado}, cursoId=${cursoId}, sort='telefoneAluno', dir=${sort == 'telefoneAluno' and dir == 'asc' ? 'desc' : 'asc'})}">Telefone <i class="fas" th:classappend="${sort != 'telefoneAluno'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'cpfAluno'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/alunos/listar(q=${q}, estado=${estado}, cursoId=${cursoId}, sort='cpfAluno', dir=${sort == 'cpfAluno' and dir == 'asc' ? 'desc' : 'asc'})}">CPF <i class="fas" th:classappend="${sort != 'cpfAluno'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'curso.nomeCurso'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/alunos/listar(q=${q}, estado=${estado}, cursoId=${cursoId}, sort='curso.nomeCurso', dir=${sort == 'curso.nomeCurso' and dir == 'asc' ? 'desc' : 'asc'})}">Curso <i class="fas" th:classappend="${sort != 'curso.nomeCurso'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
                 <th style="width: 110px;">Ações</th>
             </tr>
             </thead>
@@ -84,7 +102,7 @@
                 </td>
             </tr>
             <tr th:if="${#lists.isEmpty(alunos)}">
-                <td colspan="11" class="empty-state">Nenhum aluno cadastrado ainda.</td>
+                <td colspan="11" class="empty-state" th:text="${filtrado} ? 'Nenhum aluno encontrado com esses filtros.' : 'Nenhum aluno cadastrado ainda.'">Nenhum aluno cadastrado ainda.</td>
             </tr>
             </tbody>
         </table>

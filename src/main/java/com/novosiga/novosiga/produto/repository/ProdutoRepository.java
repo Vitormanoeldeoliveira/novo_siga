@@ -13,8 +13,9 @@ public interface ProdutoRepository extends JpaRepository<Produto, Integer> {
 
     // Busca por texto (descricao ou modelo) e filtro opcional por marca. q/marca = "" ignoram.
     @Query("SELECT p FROM Produto p WHERE " +
-            "(:q = '' OR LOWER(p.descricaoProduto) LIKE LOWER(CONCAT('%', :q, '%')) " +
-            "  OR LOWER(p.modeloProduto) LIKE LOWER(CONCAT('%', :q, '%'))) AND " +
+            "(:q = '' OR LOWER(p.descricaoProduto) LIKE CONCAT('%', :q, '%') ESCAPE '\\' " +
+            "  OR LOWER(p.modeloProduto) LIKE CONCAT('%', :q, '%') ESCAPE '\\' " +
+            "  OR LOWER(p.marcaProduto) LIKE CONCAT('%', :q, '%') ESCAPE '\\') AND " +
             "(:marca = '' OR p.marcaProduto = :marca)")
     List<Produto> buscar(@Param("q") String q,
                          @Param("marca") String marca,

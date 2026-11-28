@@ -2,6 +2,7 @@ package com.novosiga.novosiga.professor.controller;
 
 import com.novosiga.novosiga.professor.entity.Professor;
 import com.novosiga.novosiga.professor.service.ProfessorService;
+import com.novosiga.novosiga.support.Ordenacao;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -52,9 +53,17 @@ public class ProfessorController {
 
     // Método para listar um professor
     @GetMapping("/listar")
-    public String listar(Model model) {
-        List<Professor> professores = professorService.findAll();
-        model.addAttribute("professores", professores);
+    public String listar(@RequestParam(required = false) String q,
+                         @RequestParam(required = false) String sort,
+                         @RequestParam(required = false) String dir,
+                         Model model) {
+        String campo = Ordenacao.campo(sort, "nomeProfessor", ProfessorService.CAMPOS);
+        String sentido = Ordenacao.direcao(dir, "asc");
+        model.addAttribute("professores", professorService.buscar(q, campo, sentido));
+        model.addAttribute("q", Ordenacao.texto(q));
+        model.addAttribute("sort", campo);
+        model.addAttribute("dir", sentido);
+        model.addAttribute("filtrado", !Ordenacao.texto(q).isEmpty());
         return "professor/listarProfessores";
     }
 

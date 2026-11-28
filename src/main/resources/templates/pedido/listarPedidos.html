@@ -18,20 +18,36 @@
     <div class="page-header">
         <a th:href="@{/home}" class="btn-return" title="Voltar para a Home">
             <i class="fas fa-arrow-left"></i>
+            <span>Início</span>
         </a>
         <a href="/pedidos/criar" class="btn-add" title="Novo pedido">
             <i class="fas fa-plus"></i>
+            <span>Novo pedido</span>
         </a>
     </div>
+
+    <form class="toolbar" method="get" th:action="@{/pedidos/listar}">
+        <input type="text" name="q" th:value="${q}" placeholder="Buscar por aluno ou produto">
+        <label class="filtro-data">De
+            <input type="date" name="de" th:value="${de}">
+        </label>
+        <label class="filtro-data">Até
+            <input type="date" name="ate" th:value="${ate}">
+        </label>
+        <input type="hidden" name="sort" th:value="${sort}">
+        <input type="hidden" name="dir" th:value="${dir}">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <a class="btn btn-ghost" th:href="@{/pedidos/listar}">Limpar</a>
+    </form>
 
     <div class="table-card">
         <table>
             <thead>
             <tr>
-                <th>Data</th>
-                <th>Aluno</th>
-                <th>Itens</th>
-                <th>Total</th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'dataPedido'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/pedidos/listar(q=${q}, de=${de}, ate=${ate}, sort='dataPedido', dir=${sort == 'dataPedido' and dir == 'asc' ? 'desc' : 'asc'})}">Data <i class="fas" th:classappend="${sort != 'dataPedido'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-wide-short' : 'fa-arrow-down-short-wide')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'nomeAluno'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/pedidos/listar(q=${q}, de=${de}, ate=${ate}, sort='nomeAluno', dir=${sort == 'nomeAluno' and dir == 'asc' ? 'desc' : 'asc'})}">Aluno <i class="fas" th:classappend="${sort != 'nomeAluno'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'quantidadeItens'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/pedidos/listar(q=${q}, de=${de}, ate=${ate}, sort='quantidadeItens', dir=${sort == 'quantidadeItens' and dir == 'asc' ? 'desc' : 'asc'})}">Itens <i class="fas" th:classappend="${sort != 'quantidadeItens'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-9-1' : 'fa-arrow-down-1-9')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'totalPedido'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/pedidos/listar(q=${q}, de=${de}, ate=${ate}, sort='totalPedido', dir=${sort == 'totalPedido' and dir == 'asc' ? 'desc' : 'asc'})}">Total <i class="fas" th:classappend="${sort != 'totalPedido'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-9-1' : 'fa-arrow-down-1-9')"></i></a></th>
                 <th class="col-toggle"></th>
             </tr>
             </thead>
@@ -70,7 +86,7 @@
                 </tr>
             </th:block>
             <tr th:if="${#lists.isEmpty(pedidos)}">
-                <td colspan="5" class="empty-state">Nenhum pedido cadastrado ainda.</td>
+                <td colspan="5" class="empty-state" th:text="${filtrado} ? 'Nenhum pedido encontrado com esses filtros.' : 'Nenhum pedido cadastrado ainda.'">Nenhum pedido cadastrado ainda.</td>
             </tr>
             </tbody>
         </table>

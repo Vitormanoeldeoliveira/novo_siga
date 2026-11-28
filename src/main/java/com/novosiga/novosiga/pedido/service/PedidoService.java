@@ -5,6 +5,9 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+
+import com.novosiga.novosiga.support.Ordenacao;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -21,6 +24,8 @@ import com.novosiga.novosiga.produto.repository.ProdutoRepository;
 @Service
 public class PedidoService {
 
+    public static final Set<String> CAMPOS = Set.of("dataPedido", "nomeAluno", "quantidadeItens", "totalPedido");
+
     @Autowired
     private PedidoRepository pedidoRepository;
 
@@ -30,8 +35,11 @@ public class PedidoService {
     @Autowired
     private ItemPedidoRepository itemPedidoRepository;
 
-    public List<PedidoResumoDTO> listarResumo() {
-        return pedidoRepository.listarResumo();
+    public List<PedidoResumoDTO> buscar(String q, LocalDate de, LocalDate ate, String sort, String dir) {
+        String campo = Ordenacao.campo(sort, "dataPedido", CAMPOS);
+        String sentido = Ordenacao.direcao(dir, "desc");
+        String termo = Ordenacao.textoBusca(q);
+        return pedidoRepository.buscar(termo.isEmpty() ? null : termo, de, ate, campo, sentido);
     }
 
     public Map<Integer, List<ItemPedidoResumoDTO>> listarItensPorPedido() {

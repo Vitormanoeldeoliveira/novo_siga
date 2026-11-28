@@ -2,18 +2,28 @@
 <html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 <body>
 
-<aside th:fragment="sidebar" class="sidebar" id="appSidebar">
+<th:block th:fragment="sidebar">
+<link rel="stylesheet" th:href="@{/app.css}">
+<aside class="sidebar" id="appSidebar">
     <div class="sidebar-header">
         <a th:href="@{/home}" class="logo">
             <span class="logo-mark">N</span>
-            <span class="logo-text">Novo Siga</span>
+            <span class="logo-text">
+                <strong>Novo Siga</strong>
+                <small>Painel</small>
+            </span>
         </a>
     </div>
 
+    <button type="button" class="side-toggle" id="sideToggle" aria-expanded="false" aria-label="Expandir menu">
+        <i class="fas fa-chevron-right"></i>
+    </button>
+
     <nav class="sidebar-nav">
+        <p class="nav-caption">Menu</p>
         <ul class="nav-list">
             <li class="nav-item">
-                <a th:href="@{/home}" class="nav-link" data-tip="Início">
+                <a th:href="@{/home}" class="nav-link" data-tip="Início" data-match="/home">
                     <span class="nav-link-content">
                         <i class="fas fa-home"></i>
                         <span class="nav-label">Início</span>
@@ -31,8 +41,10 @@
                 </button>
                 <ul class="submenu">
                     <li class="submenu-title">Aluno</li>
-                    <li><a th:href="@{/alunos/listar}"><i class="fas fa-list"></i> Listar alunos</a></li>
-                    <li><a th:href="@{/alunos/criar}"><i class="fas fa-plus"></i> Novo aluno</a></li>
+                    <li><a th:href="@{/alunos/listar}" data-match="/alunos/listar /alunos/editar"><i class="fas fa-list"></i> Listar alunos</a></li>
+                    <li><a th:href="@{/alunos/criar}" data-match="/alunos/criar"><i class="fas fa-plus"></i> Novo aluno</a></li>
+                    <li><a th:href="@{/alunos/alunos-por-curso}" data-match="/alunos/alunos-por-curso"><i class="fas fa-users"></i> Por curso</a></li>
+                    <li><a th:href="@{/relatorios/alunos}" data-match="/relatorios"><i class="fas fa-file-lines"></i> Relatório</a></li>
                 </ul>
             </li>
 
@@ -46,8 +58,8 @@
                 </button>
                 <ul class="submenu">
                     <li class="submenu-title">Curso</li>
-                    <li><a th:href="@{/cursos/listar}"><i class="fas fa-list"></i> Listar cursos</a></li>
-                    <li><a th:href="@{/cursos/criar}"><i class="fas fa-plus"></i> Novo curso</a></li>
+                    <li><a th:href="@{/cursos/listar}" data-match="/cursos/listar /cursos/editar"><i class="fas fa-list"></i> Listar cursos</a></li>
+                    <li><a th:href="@{/cursos/criar}" data-match="/cursos/criar"><i class="fas fa-plus"></i> Novo curso</a></li>
                 </ul>
             </li>
 
@@ -61,8 +73,8 @@
                 </button>
                 <ul class="submenu">
                     <li class="submenu-title">Professor</li>
-                    <li><a th:href="@{/professores/listar}"><i class="fas fa-list"></i> Listar professores</a></li>
-                    <li><a th:href="@{/professores/criar}"><i class="fas fa-plus"></i> Novo professor</a></li>
+                    <li><a th:href="@{/professores/listar}" data-match="/professores/listar /professores/editar"><i class="fas fa-list"></i> Listar professores</a></li>
+                    <li><a th:href="@{/professores/criar}" data-match="/professores/criar"><i class="fas fa-plus"></i> Novo professor</a></li>
                 </ul>
             </li>
 
@@ -76,8 +88,8 @@
                 </button>
                 <ul class="submenu">
                     <li class="submenu-title">Disciplina</li>
-                    <li><a th:href="@{/disciplinas/listar}"><i class="fas fa-list"></i> Listar disciplinas</a></li>
-                    <li><a th:href="@{/disciplinas/criar}"><i class="fas fa-plus"></i> Nova disciplina</a></li>
+                    <li><a th:href="@{/disciplinas/listar}" data-match="/disciplinas/listar /disciplinas/editar"><i class="fas fa-list"></i> Listar disciplinas</a></li>
+                    <li><a th:href="@{/disciplinas/criar}" data-match="/disciplinas/criar"><i class="fas fa-plus"></i> Nova disciplina</a></li>
                 </ul>
             </li>
 
@@ -91,8 +103,8 @@
                 </button>
                 <ul class="submenu">
                     <li class="submenu-title">Produto</li>
-                    <li><a th:href="@{/produtos/listar}"><i class="fas fa-list"></i> Listar produtos</a></li>
-                    <li><a th:href="@{/produtos/criar}"><i class="fas fa-plus"></i> Novo produto</a></li>
+                    <li><a th:href="@{/produtos/listar}" data-match="/produtos/listar /produtos/editar"><i class="fas fa-list"></i> Listar produtos</a></li>
+                    <li><a th:href="@{/produtos/criar}" data-match="/produtos/criar"><i class="fas fa-plus"></i> Novo produto</a></li>
                 </ul>
             </li>
 
@@ -106,16 +118,12 @@
                 </button>
                 <ul class="submenu">
                     <li class="submenu-title">Pedido</li>
-                    <li><a th:href="@{/pedidos/listar}"><i class="fas fa-list"></i> Listar pedidos</a></li>
-                    <li><a th:href="@{/pedidos/criar}"><i class="fas fa-plus"></i> Novo pedido</a></li>
+                    <li><a th:href="@{/pedidos/listar}" data-match="/pedidos/listar /pedidos/editar"><i class="fas fa-list"></i> Listar pedidos</a></li>
+                    <li><a th:href="@{/pedidos/criar}" data-match="/pedidos/criar"><i class="fas fa-plus"></i> Novo pedido</a></li>
                 </ul>
             </li>
         </ul>
     </nav>
-
-    <button type="button" class="side-toggle" id="sideToggle" aria-expanded="false" aria-label="Expandir menu">
-        <i class="fas fa-chevron-right"></i>
-    </button>
 
     <div class="sidebar-footer">
         <div class="user-info">
@@ -123,7 +131,7 @@
                 <i class="fas fa-user"></i>
             </div>
             <div class="user-details">
-                <span class="user-label">Conectado como</span>
+                <span class="user-label">Conectado</span>
                 <span class="user-name" th:text="${#authentication.name}">usuario</span>
             </div>
         </div>
@@ -140,6 +148,38 @@
             const toggle = document.getElementById("sideToggle");
             const storageKey = "novosiga-sidebar";
 
+            function markCurrent() {
+                const path = window.location.pathname;
+                let best = null;
+                let bestLength = -1;
+                sidebar.querySelectorAll("[data-match]").forEach((link) => {
+                    link.classList.remove("is-active");
+                    link.dataset.match.split(/\s+/).forEach((prefix) => {
+                        const hit = prefix === "/home"
+                            ? path === "/home"
+                            : path === prefix || path.startsWith(prefix + "/");
+                        if (hit && prefix.length > bestLength) {
+                            best = link;
+                            bestLength = prefix.length;
+                        }
+                    });
+                });
+                sidebar.querySelectorAll(".has-menu.is-current").forEach((item) => item.classList.remove("is-current"));
+                if (!best) return;
+                best.classList.add("is-active");
+                const group = best.closest(".has-menu");
+                if (group) group.classList.add("is-current");
+            }
+
+            function openCurrent() {
+                if (!sidebar.classList.contains("is-expanded")) return;
+                const current = sidebar.querySelector(".has-menu.is-current");
+                if (!current) return;
+                current.classList.add("open");
+                const button = current.querySelector(".nav-link");
+                if (button) button.setAttribute("aria-expanded", "true");
+            }
+
             function apply(expanded) {
                 sidebar.classList.toggle("is-expanded", expanded);
                 document.documentElement.classList.toggle("sidebar-expanded", expanded);
@@ -152,6 +192,8 @@
                         const button = item.querySelector(".nav-link");
                         if (button) button.setAttribute("aria-expanded", "false");
                     });
+                } else {
+                    openCurrent();
                 }
                 localStorage.setItem(storageKey, expanded ? "expanded" : "collapsed");
             }
@@ -183,11 +225,60 @@
                 });
             });
 
+            function highlightSearch() {
+                const input = document.querySelector('.toolbar input[name="q"]');
+                const term = input ? input.value.trim() : "";
+                if (term.length === 0) return;
+                const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                const pattern = new RegExp(escaped, "gi");
+                document.querySelectorAll(".table-card tbody, .report-table tbody").forEach((body) => {
+                    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, {
+                        acceptNode(node) {
+                            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                            const parent = node.parentElement;
+                            if (!parent || parent.closest("thead, script, style, .actions-cell, .empty-state, a, button")) {
+                                return NodeFilter.FILTER_REJECT;
+                            }
+                            return NodeFilter.FILTER_ACCEPT;
+                        }
+                    });
+                    const nodes = [];
+                    while (walker.nextNode()) nodes.push(walker.currentNode);
+                    nodes.forEach((node) => {
+                        pattern.lastIndex = 0;
+                        if (!pattern.test(node.nodeValue)) return;
+                        pattern.lastIndex = 0;
+                        const fragment = document.createDocumentFragment();
+                        let last = 0;
+                        let match;
+                        const text = node.nodeValue;
+                        while ((match = pattern.exec(text)) !== null) {
+                            if (match.index > last) fragment.appendChild(document.createTextNode(text.slice(last, match.index)));
+                            const mark = document.createElement("mark");
+                            mark.className = "search-hit";
+                            mark.textContent = match[0];
+                            fragment.appendChild(mark);
+                            last = match.index + match[0].length;
+                            if (match[0].length === 0) break;
+                        }
+                        if (last < text.length) fragment.appendChild(document.createTextNode(text.slice(last)));
+                        node.parentNode.replaceChild(fragment, node);
+                    });
+                });
+            }
+
+            markCurrent();
             apply(localStorage.getItem(storageKey) === "expanded");
             toggle.addEventListener("click", () => apply(!sidebar.classList.contains("is-expanded")));
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", highlightSearch);
+            } else {
+                highlightSearch();
+            }
         })();
     </script>
 </aside>
+</th:block>
 
 </body>
 </html>

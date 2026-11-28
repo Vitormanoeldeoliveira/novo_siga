@@ -92,14 +92,69 @@ thead th,
 }
 
 .toolbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 16px;
+    padding: 16px 20px;
+    background: #ffffff;
+    border: 1px solid #d5dee6;
     border-radius: 4px;
-    border-color: #d5dee6;
+}
+
+.toolbar input[type="text"],
+.toolbar input[type="date"],
+.toolbar select {
+    padding: 10px 14px;
+    font-size: 0.92rem;
+    border: 1.5px solid #d1d5db;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #333;
+    outline: none;
+}
+
+.toolbar input[type="text"] {
+    flex: 1;
+    min-width: 220px;
+}
+
+.toolbar select,
+.toolbar input[type="date"] {
+    min-width: 160px;
 }
 
 .toolbar input[type="text"]:focus,
+.toolbar input[type="date"]:focus,
 .toolbar select:focus {
     border-color: #405060;
     box-shadow: 0 0 0 3px rgba(64, 80, 96, 0.16);
+}
+
+.filtro-data {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #405060;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.toolbar .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    white-space: nowrap;
 }
 
 .toolbar .btn-primary {
@@ -126,8 +181,49 @@ thead th,
     border-bottom: 2px solid #a80810;
 }
 
-.sort-link {
+thead th .sort-link,
+.report-table th .sort-link {
     color: #ffffff;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+thead th .sort-link i,
+.report-table th .sort-link i {
+    font-size: 0.72rem;
+    opacity: 0.45;
+}
+
+thead th .sort-link.is-asc i,
+thead th .sort-link.is-desc i,
+.report-table th .sort-link.is-asc i,
+.report-table th .sort-link.is-desc i {
+    opacity: 1;
+}
+
+thead th .sort-link:hover,
+.report-table th .sort-link:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 900px) {
+    .toolbar {
+        align-items: stretch;
+    }
+
+    .toolbar input[type="text"],
+    .toolbar select,
+    .toolbar input[type="date"],
+    .toolbar .btn,
+    .filtro-data {
+        width: 100%;
+    }
 }
 
 tbody tr:hover,

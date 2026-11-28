@@ -21,9 +21,11 @@
     <div class="page-header">
         <a class="btn-square btn-return" href="/home" title="Voltar para a página principal">
             <i class="fas fa-arrow-left"></i>
+            <span>Início</span>
         </a>
         <a class="btn-square btn-add" href="/produtos/criar" title="Adicionar Novo Produto">
             <i class="fas fa-plus"></i>
+            <span>Novo produto</span>
         </a>
     </div>
 
@@ -44,7 +46,9 @@
                     th:selected="${marca != null and marca == m}"
             ></option>
         </select>
-        <button type="submit" class="btn btn-primary">Buscar</button>
+        <input type="hidden" name="sort" th:value="${sort}">
+        <input type="hidden" name="dir" th:value="${dir}">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
         <a class="btn btn-ghost" th:href="@{/produtos/listar}">Limpar</a>
     </form>
 
@@ -53,30 +57,10 @@
             <thead>
             <tr>
                 <th>Foto</th>
-                <th>
-                    <a
-                            class="sort-link"
-                            th:href="@{/produtos/listar(q=${q}, marca=${marca}, sort='descricaoProduto,' + (${param.sort != null and #strings.contains(param.sort, 'descricaoProduto,asc')} ? 'desc' : 'asc'))}"
-                    >Descrição</a>
-                </th>
-                <th>
-                    <a
-                            class="sort-link"
-                            th:href="@{/produtos/listar(q=${q}, marca=${marca}, sort='marcaProduto,' + (${param.sort != null and #strings.contains(param.sort, 'marcaProduto,asc')} ? 'desc' : 'asc'))}"
-                    >Marca</a>
-                </th>
-                <th>
-                    <a
-                            class="sort-link"
-                            th:href="@{/produtos/listar(q=${q}, marca=${marca}, sort='modeloProduto,' + (${param.sort != null and #strings.contains(param.sort, 'modeloProduto,asc')} ? 'desc' : 'asc'))}"
-                    >Modelo</a>
-                </th>
-                <th>
-                    <a
-                            class="sort-link"
-                            th:href="@{/produtos/listar(q=${q}, marca=${marca}, sort='valorProduto,' + (${param.sort != null and #strings.contains(param.sort, 'valorProduto,asc')} ? 'desc' : 'asc'))}"
-                    >Valor</a>
-                </th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'descricaoProduto'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/produtos/listar(q=${q}, marca=${marca}, sort='descricaoProduto', dir=${sort == 'descricaoProduto' and dir == 'asc' ? 'desc' : 'asc'})}">Descrição <i class="fas" th:classappend="${sort != 'descricaoProduto'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'marcaProduto'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/produtos/listar(q=${q}, marca=${marca}, sort='marcaProduto', dir=${sort == 'marcaProduto' and dir == 'asc' ? 'desc' : 'asc'})}">Marca <i class="fas" th:classappend="${sort != 'marcaProduto'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'modeloProduto'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/produtos/listar(q=${q}, marca=${marca}, sort='modeloProduto', dir=${sort == 'modeloProduto' and dir == 'asc' ? 'desc' : 'asc'})}">Modelo <i class="fas" th:classappend="${sort != 'modeloProduto'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'valorProduto'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/produtos/listar(q=${q}, marca=${marca}, sort='valorProduto', dir=${sort == 'valorProduto' and dir == 'asc' ? 'desc' : 'asc'})}">Valor <i class="fas" th:classappend="${sort != 'valorProduto'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-9-1' : 'fa-arrow-down-1-9')"></i></a></th>
                 <th>Ações</th>
             </tr>
             </thead>
@@ -117,7 +101,7 @@
             </tr>
             <tr th:if="${#lists.isEmpty(produtos)}">
                 <td colspan="6" class="empty-state">
-                    Nenhum produto cadastrado ainda.
+                    <span th:text="${filtrado} ? 'Nenhum produto encontrado com esses filtros.' : 'Nenhum produto cadastrado ainda.'">Nenhum produto cadastrado ainda.</span>
                 </td>
             </tr>
             </tbody>

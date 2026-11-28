@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.novosiga.novosiga.aluno.entity.Aluno;
 import com.novosiga.novosiga.aluno.service.AlunoService;
+import com.novosiga.novosiga.support.Ordenacao;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -69,9 +70,24 @@ public class AlunoController {
 
     // Método para listar um aluno
     @GetMapping("/listar")
-    public String listar(Model model) {
-        List<Aluno> alunos = alunoService.findAll();
-        model.addAttribute("alunos", alunos);
+    public String listar(@RequestParam(required = false) String q,
+                         @RequestParam(required = false) String estado,
+                         @RequestParam(required = false) String cursoId,
+                         @RequestParam(required = false) String sort,
+                         @RequestParam(required = false) String dir,
+                         Model model) {
+        Integer idCurso = Ordenacao.inteiro(cursoId);
+        String campo = Ordenacao.campo(sort, "nomeAluno", AlunoService.CAMPOS);
+        String sentido = Ordenacao.direcao(dir, "asc");
+        model.addAttribute("alunos", alunoService.buscar(q, estado, idCurso, campo, sentido));
+        model.addAttribute("cursos", cursoService.listarParaFiltro());
+        model.addAttribute("estados", alunoService.listarEstados());
+        model.addAttribute("q", Ordenacao.texto(q));
+        model.addAttribute("estado", Ordenacao.texto(estado));
+        model.addAttribute("cursoId", idCurso);
+        model.addAttribute("sort", campo);
+        model.addAttribute("dir", sentido);
+        model.addAttribute("filtrado", !Ordenacao.texto(q).isEmpty() || !Ordenacao.texto(estado).isEmpty() || idCurso != null);
         return "aluno/listarAlunos";
     }
 
@@ -114,9 +130,22 @@ public class AlunoController {
     }
 
     @GetMapping("/alunos-por-curso")
-    public String listarAlunosPorCurso(Model model){
-        List<AlunoCursoDTO> alunos = alunoService.listarAlunosPorCurso();
+    public String listarAlunosPorCurso(@RequestParam(required = false) String q,
+                                       @RequestParam(required = false) String cursoId,
+                                       @RequestParam(required = false) String sort,
+                                       @RequestParam(required = false) String dir,
+                                       Model model){
+        Integer idCurso = Ordenacao.inteiro(cursoId);
+        String campo = Ordenacao.campo(sort, "nomeAluno", AlunoService.CAMPOS_POR_CURSO);
+        String sentido = Ordenacao.direcao(dir, "asc");
+        List<AlunoCursoDTO> alunos = alunoService.buscarPorCurso(q, idCurso, campo, sentido);
         model.addAttribute("alunos", alunos);
+        model.addAttribute("cursos", cursoService.listarParaFiltro());
+        model.addAttribute("q", Ordenacao.texto(q));
+        model.addAttribute("cursoId", idCurso);
+        model.addAttribute("sort", campo);
+        model.addAttribute("dir", sentido);
+        model.addAttribute("filtrado", !Ordenacao.texto(q).isEmpty() || idCurso != null);
         return "aluno/alunosPorCurso";
     }
 }

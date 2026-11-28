@@ -27,9 +27,9 @@
     background-color: #ffffff;
     width: 100%;
     max-width: 420px;
-    border: 5px solid #b30000;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(16, 24, 32, 0.28);
     padding: 28px 24px;
     text-align: center;
     transform: scale(0.92);
@@ -50,12 +50,12 @@
 }
 
 .modal-header-tag span {
-    color: #b30000;
+    color: #c4161c;
 }
 
 /* Ícone de Aviso */
 .modal-icon-warning {
-    color: #b30000;
+    color: #9b1c23;
     font-size: 2.4rem;
     margin-bottom: 14px;
 }
@@ -88,7 +88,7 @@
     padding: 12px;
     font-size: 0.95rem;
     font-weight: 600;
-    border-radius: 6px;
+    border-radius: 12px;
     cursor: pointer;
     transition: all 0.2s ease;
     border: none;
@@ -107,13 +107,11 @@
 
 /* Botão Confirmar (Vermelho padrão do sistema) */
 .btn-modal-confirm {
-    background-color: #b30000;
+    background-color: #9b1c23;
     color: #ffffff;
-    box-shadow: 0 4px 10px rgba(179, 0, 0, 0.25);
+    box-shadow: none;
 }
 
 .btn-modal-confirm:hover {
-    background-color: #8c0000;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(140, 0, 0, 0.35);
+    background-color: #7d151b;
 }

@@ -21,11 +21,21 @@
     <div class="page-header">
         <a th:href="@{/home}" class="btn-return" title="Voltar para a Home">
             <i class="fas fa-arrow-left"></i>
+            <span>Início</span>
         </a>
         <a href="/professores/criar" class="btn-add" title="Cadastrar Novo Professor">
             <i class="fas fa-plus"></i>
+            <span>Novo professor</span>
         </a>
     </div>
+
+    <form class="toolbar" method="get" th:action="@{/professores/listar}">
+        <input type="text" name="q" th:value="${q}" placeholder="Buscar por nome, CPF, RG, telefone, endereço ou graduação">
+        <input type="hidden" name="sort" th:value="${sort}">
+        <input type="hidden" name="dir" th:value="${dir}">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <a class="btn btn-ghost" th:href="@{/professores/listar}">Limpar</a>
+    </form>
 
     <!-- Tabela estilizada -->
     <div class="table-card">
@@ -33,12 +43,12 @@
             <thead>
             <tr>
                 <th style="width: 70px;">Foto</th>
-                <th>Nome</th>
-                <th>CPF</th>
-                <th>RG</th>
-                <th>Telefone</th>
-                <th>Endereço</th>
-                <th>Graduação</th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'nomeProfessor'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/professores/listar(q=${q}, sort='nomeProfessor', dir=${sort == 'nomeProfessor' and dir == 'asc' ? 'desc' : 'asc'})}">Nome <i class="fas" th:classappend="${sort != 'nomeProfessor'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'cpfProfessor'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/professores/listar(q=${q}, sort='cpfProfessor', dir=${sort == 'cpfProfessor' and dir == 'asc' ? 'desc' : 'asc'})}">CPF <i class="fas" th:classappend="${sort != 'cpfProfessor'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'rgProfessor'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/professores/listar(q=${q}, sort='rgProfessor', dir=${sort == 'rgProfessor' and dir == 'asc' ? 'desc' : 'asc'})}">RG <i class="fas" th:classappend="${sort != 'rgProfessor'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'telefoneProfessor'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/professores/listar(q=${q}, sort='telefoneProfessor', dir=${sort == 'telefoneProfessor' and dir == 'asc' ? 'desc' : 'asc'})}">Telefone <i class="fas" th:classappend="${sort != 'telefoneProfessor'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'enderecoProfessor'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/professores/listar(q=${q}, sort='enderecoProfessor', dir=${sort == 'enderecoProfessor' and dir == 'asc' ? 'desc' : 'asc'})}">Endereço <i class="fas" th:classappend="${sort != 'enderecoProfessor'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
+                <th><a class="sort-link" role="button" th:classappend="${sort == 'graduacaoProfessor'} ? (${dir == 'desc'} ? ' is-desc' : ' is-asc')" th:href="@{/professores/listar(q=${q}, sort='graduacaoProfessor', dir=${sort == 'graduacaoProfessor' and dir == 'asc' ? 'desc' : 'asc'})}">Graduação <i class="fas" th:classappend="${sort != 'graduacaoProfessor'} ? 'fa-sort' : (${dir == 'desc'} ? 'fa-arrow-down-z-a' : 'fa-arrow-down-a-z')"></i></a></th>
                 <th style="text-align: center; width: 100px;">Ações</th>
             </tr>
             </thead>
@@ -78,7 +88,7 @@
                 </td>
             </tr>
             <tr th:if="${#lists.isEmpty(professores)}">
-                <td colspan="8" class="empty-state">Nenhum professor cadastrado ainda.</td>
+                <td colspan="8" class="empty-state" th:text="${filtrado} ? 'Nenhum professor encontrado com esses filtros.' : 'Nenhum professor cadastrado ainda.'">Nenhum professor cadastrado ainda.</td>
             </tr>
             </tbody>
         </table>
