@@ -1,0 +1,119 @@
+/* Overlay Escuro cobrindo toda a tela */
+.custom-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.7); /* Fundo bem escuro com desfoque */
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+/* Estado Ativo do Modal */
+.custom-modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Cartão Centralizado com Estilo do Sistema */
+.custom-modal-card {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border: 5px solid #b30000;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    padding: 28px 24px;
+    text-align: center;
+    transform: scale(0.92);
+    transition: transform 0.25s ease;
+}
+
+.custom-modal-overlay.active .custom-modal-card {
+    transform: scale(1);
+}
+
+/* Tag NOVO SIGA */
+.modal-header-tag {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+}
+
+.modal-header-tag span {
+    color: #b30000;
+}
+
+/* Ícone de Aviso */
+.modal-icon-warning {
+    color: #b30000;
+    font-size: 2.4rem;
+    margin-bottom: 14px;
+}
+
+/* Título e Mensagem */
+.modal-title {
+    color: #1a1a1a;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.modal-message {
+    color: #555555;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-bottom: 24px;
+}
+
+/* Botões de Ação */
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.btn-modal-cancel,
+.btn-modal-confirm {
+    flex: 1;
+    padding: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+/* Botão Cancelar (Cinza neutro) */
+.btn-modal-cancel {
+    background-color: #e5e7eb;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+.btn-modal-cancel:hover {
+    background-color: #d1d5db;
+}
+
+/* Botão Confirmar (Vermelho padrão do sistema) */
+.btn-modal-confirm {
+    background-color: #b30000;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(179, 0, 0, 0.25);
+}
+
+.btn-modal-confirm:hover {
+    background-color: #8c0000;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(140, 0, 0, 0.35);
+}

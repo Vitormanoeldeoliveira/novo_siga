@@ -1,0 +1,197 @@
+body {
+    width: auto;
+    align-items: flex-start;
+    justify-content: flex-start;
+    background: #f4f7f9;
+}
+
+.main-container,
+.badge-form-container {
+    width: 100%;
+    max-width: none;
+    align-items: stretch;
+}
+
+.card-single,
+.card-face {
+    border: 1px solid #d5dee6;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.field-box > label {
+    position: static;
+    display: block;
+    margin-bottom: 6px;
+    padding: 0;
+    background: transparent;
+    color: #405060;
+    font-size: 0.86rem;
+    font-weight: 700;
+    left: auto;
+    top: auto;
+}
+
+.field-box input[type="text"],
+.field-box input[type="number"],
+.field-box input[type="password"],
+.field-box select,
+.field-box textarea,
+.card-fields-container input[type="text"],
+.card-fields-container input[type="number"],
+.card-fields-container select,
+.card-left select,
+.card-right input,
+.card-right select {
+    height: 46px;
+    border: 1px solid #d5dee6;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.field-box input:focus,
+.field-box select:focus,
+.field-box textarea:focus,
+.card-fields-container input:focus,
+.card-fields-container select:focus,
+.card-left select:focus,
+.card-right input:focus,
+.card-right select:focus {
+    border-color: #405060;
+    box-shadow: 0 0 0 3px rgba(64, 80, 96, 0.16);
+}
+
+.input-error {
+    border-color: #a80810 !important;
+    background: #f8ecec !important;
+}
+
+.error-message,
+.error-message span {
+    color: #7d1c22 !important;
+}
+
+.form-actions {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.form-actions .btn-action {
+    width: auto;
+    min-width: 148px;
+    height: 42px;
+    margin: 0;
+    border-radius: 4px;
+    box-shadow: none;
+    transform: none;
+    font-size: 1rem;
+}
+
+.section-title {
+    color: #405060;
+    border-bottom-color: #d5dee6;
+}
+
+.form-actions .btn-cancel {
+    order: -1;
+    background: #a80810 !important;
+    border: 0 !important;
+}
+
+.form-actions .btn-primary,
+.form-actions input.btn-primary,
+.form-actions button.btn-primary {
+    background: #405060;
+    border: 0;
+    color: #ffffff;
+}
+
+.form-actions .btn-cancel:hover {
+    background: #8d070e !important;
+    transform: none;
+    box-shadow: none !important;
+}
+
+.form-actions .btn-primary:hover {
+    background: #2c3944;
+    transform: none;
+    box-shadow: none;
+}
+
+.checkmark {
+    border-color: #405060;
+    border-radius: 4px;
+}
+
+.circle-checkbox:hover input ~ .checkmark {
+    border-color: #2c3944;
+    background: #f4f7f9;
+}
+
+.circle-checkbox input:checked ~ .checkmark {
+    background: #405060;
+    border-color: #405060;
+}
+
+.btn-add-item {
+    background: #405060;
+    color: #ffffff;
+    border: 0;
+    border-radius: 4px;
+}
+
+.btn-add-item:hover {
+    background: #2c3944;
+    color: #ffffff;
+}
+
+.btn-step-qty:hover,
+.btn-qty:hover {
+    background: #405060;
+    color: #ffffff;
+    border-color: #405060;
+}
+
+.photo-upload-zone {
+    border-radius: 4px;
+}
+
+.photo-upload-zone.has-photo {
+    border: 1px solid #d5dee6;
+    background: #ffffff;
+}
+
+.photo-upload-zone.has-photo img {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-upload-zone.has-photo .photo-placeholder {
+    display: none;
+}
+
+.photo-upload-zone:hover {
+    border-color: #405060;
+    background: #f4f7f9;
+}
+
+.total-container {
+    background: #f4f7f9;
+    border: 1px solid #d5dee6;
+    border-radius: 4px;
+}
+
+.total-value {
+    color: #2c3944;
+}
+
+.photo-upload-zone,
+.photo-placeholder {
+    border-radius: 4px;
+}

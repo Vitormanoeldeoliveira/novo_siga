@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Professores - Sistema Novo Siga</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" th:href="@{/sidebar.css}">
+    <link rel="stylesheet" th:href="@{/professor/formularioProfessor.css}"/>
+    <link rel="stylesheet" th:href="@{/cadastro.css}"/>
+</head>
+<body>
+
+<aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+<header th:replace="~{fragments/screenbar :: screenbar('Cadastro de professores')}"></header>
+
+<div class="main-container">
+
+    <form class="badge-form-container" th:action="@{/professores/salvar}" method="post" th:object="${professor}"
+          enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="idProfessor" th:field="*{idProfessor}">
+
+        <div class="cards-wrapper">
+            <!-- LADO ESQUERDO: APENAS A FOTO CENTRALIZADA -->
+            <div class="card-face card-photo-only">
+                <label for="fotoInput" class="photo-upload-zone" title="Clique para selecionar a foto"
+                       th:classappend="${professor.fotoProfessor != null} ? 'has-photo' : ''">
+                    <div class="photo-placeholder" id="placeholderContent">
+                        <i class="fas fa-camera photo-camera-icon"></i>
+                        <div>Adicionar Foto</div>
+                    </div>
+                    <img id="imagePreview" alt="Foto do Professor"
+                         th:if="${professor.fotoProfessor != null}"
+                         th:src="@{/professores/foto/{id}(id=${professor.idProfessor})}">
+                    <img id="imagePreview" alt="Foto do Professor" th:unless="${professor.fotoProfessor != null}">
+                </label>
+                <input type="file" id="fotoInput" name="foto" accept="image/*" onchange="previewImage(event)">
+            </div>
+
+            <!-- LADO DIREITO: DADOS DO PROFESSOR -->
+            <div class="card-face card-fields-container">
+                <div class="fields-group-full">
+
+                    <!-- Linha: Nome -->
+                    <div class="field-box">
+                        <label for="nomeProfessor">Nome Completo</label>
+                        <input type="text" id="nomeProfessor" name="nomeProfessor" th:field="*{nomeProfessor}"
+                               th:errorclass="input-error" placeholder="Ex: Carlos Eduardo Santos" required>
+                        <div class="error-message" th:if="${#fields.hasErrors('nomeProfessor')}">
+                            <span th:each="err : ${#fields.errors('nomeProfessor')}" th:text="${err}"></span>
+                        </div>
+                    </div>
+
+                    <!-- Linha dupla: CPF e RG -->
+                    <div class="form-row-2">
+                        <div class="field-box">
+                            <label for="cpfProfessor">CPF</label>
+                            <input type="text" id="cpfProfessor" name="cpfProfessor" th:field="*{cpfProfessor}"
+                                   th:errorclass="input-error" placeholder="000.000.000-00" maxlength="14" required>
+                            <div class="error-message" th:if="${#fields.hasErrors('cpfProfessor')}">
+                                <span th:each="err : ${#fields.errors('cpfProfessor')}" th:text="${err}"></span>
+                            </div>
+                        </div>
+
+                        <div class="field-box">
+                            <label for="rgProfessor">RG</label>
+                            <input type="text" id="rgProfessor" name="rgProfessor" th:field="*{rgProfessor}"
+                                   th:errorclass="input-error" placeholder="00.000.000-0" maxlength="12" required>
+                            <div class="error-message" th:if="${#fields.hasErrors('rgProfessor')}">
+                                <span th:each="err : ${#fields.errors('rgProfessor')}" th:text="${err}"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Linha dupla: Telefone e Graduação -->
+                    <div class="form-row-2">
+                        <div class="field-box">
+                            <label for="telefoneProfessor">Telefone</label>
+                            <input type="text" id="telefoneProfessor" name="telefoneProfessor" th:field="*{telefoneProfessor}"
+                                   th:errorclass="input-error" placeholder="(00) 00000-0000" maxlength="15" required>
+                            <div class="error-message" th:if="${#fields.hasErrors('telefoneProfessor')}">
+                                <span th:each="err : ${#fields.errors('telefoneProfessor')}" th:text="${err}"></span>
+                            </div>
+                        </div>
+
+                        <div class="field-box">
+                            <label for="graduacaoProfessor">Graduação</label>
+                            <input type="text" id="graduacaoProfessor" name="graduacaoProfessor" th:field="*{graduacaoProfessor}"
+                                   th:errorclass="input-error" placeholder="Ex: Mestrado em Computação" required>
+                            <div class="error-message" th:if="${#fields.hasErrors('graduacaoProfessor')}">
+                                <span th:each="err : ${#fields.errors('graduacaoProfessor')}" th:text="${err}"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Linha: Endereço -->
+                    <div class="field-box">
+                        <label for="enderecoProfessor">Endereço Completo</label>
+                        <input type="text" id="enderecoProfessor" name="enderecoProfessor" th:field="*{enderecoProfessor}"
+                               th:errorclass="input-error" placeholder="Rua, número, bairro, cidade..." required>
+                        <div class="error-message" th:if="${#fields.hasErrors('enderecoProfessor')}">
+                            <span th:each="err : ${#fields.errors('enderecoProfessor')}" th:text="${err}"></span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Ações do Formulário -->
+        <div class="form-actions">
+            <input type="submit" value="Cadastrar" class="btn-action btn-primary">
+            <a th:href="@{/professores/listar}" class="btn-action btn-cancel">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    function previewImage(event) {
+        const input = event.target;
+        const preview = document.getElementById('imagePreview');
+        const placeholder = document.getElementById('placeholderContent');
+
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+                placeholder.style.display = 'none';
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    const masks = {
+        cpf(value) {
+            return value
+                .replace(/\D/g, '')
+                .replace(/(\d{3})(\d)/, '$1.$2')
+                .replace(/(\d{3})(\d)/, '$1.$2')
+                .replace(/(\d{3})(\d{1,2})$/, '$1-$2')
+                .slice(0, 14);
+        },
+        rg(value) {
+            return value
+                .replace(/\D/g, '')
+                .replace(/(\d{2})(\d)/, '$1.$2')
+                .replace(/(\d{3})(\d)/, '$1.$2')
+                .replace(/(\d{3})([\dxX]{1})$/, '$1-$2')
+                .slice(0, 12);
+        },
+        telefone(value) {
+            return value
+                .replace(/\D/g, '')
+                .replace(/^(\d{2})(\d)/g, '($1) $2')
+                .replace(/(\d{5})(\d{4})$/, '$1-$2')
+                .slice(0, 15);
+        }
+    };
+
+    document.getElementById('cpfProfessor')?.addEventListener('input', (e) => {
+        e.target.value = masks.cpf(e.target.value);
+    });
+
+    document.getElementById('rgProfessor')?.addEventListener('input', (e) => {
+        e.target.value = masks.rg(e.target.value);
+    });
+
+    document.getElementById('telefoneProfessor')?.addEventListener('input', (e) => {
+        e.target.value = masks.telefone(e.target.value);
+    });
+</script>
+</body>
+</html>

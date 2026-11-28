@@ -1,0 +1,114 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 60px 24px 40px;
+    margin-left: var(--sidebar-offset);
+}
+
+/* Grelha com 2 colunas lado a lado */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    width: 100%;
+    max-width: 950px; /* Largura ideal para 2 colunas com cards encorpados */
+}
+
+.card {
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #d5dee6;
+    border-radius: 14px;
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover {
+    border-color: #b7c4ce;
+    box-shadow: 0 10px 24px rgba(36, 48, 56, 0.08);
+    transform: translateY(-2px);
+}
+
+.icon-wrap {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #f4f7f9;
+    color: #405060;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.card-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.card-title,
+.card-text {
+    display: block;
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+.card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #405060;
+    letter-spacing: -0.02em;
+}
+
+.card-text {
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: #6d7c89;
+}
+
+.card-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #405060;
+    border-bottom: 2px solid #a80810;
+    padding-bottom: 1px;
+}
+
+.card-action i {
+    font-size: 0.78rem;
+}
+
+.card:hover .card-action {
+    gap: 12px;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 700px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}

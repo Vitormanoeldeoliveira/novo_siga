@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Disciplinas - Sistema Novo Siga</title>
+    <!-- FontAwesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" th:href="@{/sidebar.css}">
+    <link rel="stylesheet" th:href="@{/disciplina/listarDisciplinas.css}" />
+    <link rel="stylesheet" th:href="@{/tabelas.css}" />
+</head>
+<body>
+
+<aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+<header th:replace="~{fragments/screenbar :: screenbar('Lista de disciplinas')}"></header>
+<div th:replace="~{fragments/modal-confirmacao :: modalConfirmacao}"></div>
+
+<div class="container">
+    <!-- Topo alinhado com o início da tabela -->
+    <div class="page-header">
+        <a th:href="@{/home}" class="btn-square btn-return" title="Voltar para a Home">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <a href="/disciplinas/criar" class="btn-square btn-add" title="Cadastrar Nova Disciplina">
+            <i class="fas fa-plus"></i>
+        </a>
+    </div>
+
+    <!-- Tabela estilizada -->
+    <div class="table-card">
+        <table>
+            <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Sigla</th>
+                <th>Carga Horária</th>
+                <th>Professor</th>
+                <th>Curso</th>
+                <th style="width: 120px;">Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="disciplina : ${disciplinas}">
+                <td th:text="${disciplina.nomeDisciplina}"></td>
+                <td th:text="${disciplina.siglaDisciplina}"></td>
+                <!-- Carga horária exibida com o 'h' minúsculo ao lado do número (ex: 80h) -->
+                <td th:text="${disciplina.cargaHoraria + 'h'}"></td>
+                <td th:text="${disciplina.professor != null ? disciplina.professor.nomeProfessor : '-'}"></td>
+                <td>
+                    <div th:each="c : ${disciplina.cursos}"
+                         th:text="${c.nomeCurso}"
+                         style="margin: 4px 0;">
+                    </div>
+                </td>
+
+                <!-- Ações com Ícones -->
+                <td>
+                    <div class="actions-cell">
+                        <a th:href="@{/disciplinas/editar/{id}(id=${disciplina.idDisciplina})}"
+                           class="btn-icon btn-edit" title="Editar">
+                            <i class="far fa-edit"></i>
+                        </a>
+                        <a th:href="@{/disciplinas/excluir/{id}(id=${disciplina.idDisciplina})}"
+                           class="btn-delete-action"
+                           data-confirm-title="Excluir Disciplina"
+                           data-confirm-message="Deseja realmente excluir esta disciplina?"
+                           onclick="abrirConfirmacao(this, event)">
+                            <i class="far fa-trash-alt"></i>
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(disciplinas)}">
+                <td colspan="6" class="empty-state">
+                    Nenhuma disciplina cadastrada ainda.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Relatório de Alunos - Novo Siga</title>
+    <!-- O controller lê o arquivo CSS separado e fornece seu conteúdo. -->
+    <style type="text/css" th:utext="${pdfCss}"></style>
+</head>
+<body>
+    <div class="report-header">
+        <p class="brand">NOVO <span>SIGA</span></p>
+        <h1>Relatório de Alunos</h1>
+        <p class="subtitle">Relação de alunos cadastrados no sistema</p>
+    </div>
+    <div class="report-summary">
+        <strong>Total de alunos:</strong>
+        <span th:text="${#lists.size(alunos)}">0</span>
+    </div>
+    <table>
+        <colgroup><col style="width: 48%;" /><col style="width: 26%;" /><col style="width: 26%;" /></colgroup>
+        <thead><tr><th>Nome</th><th>CPF</th><th>Telefone</th></tr></thead>
+        <tbody>
+            <tr th:each="aluno, status : ${alunos}" th:class="${status.odd} ? 'alternate' : ''">
+                <td th:text="${aluno.nomeAluno}"></td>
+                <td th:text="${aluno.cpfAluno}"></td>
+                <td th:text="${aluno.telefoneAluno}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(alunos)}">
+                <td colspan="3" class="empty-state">Nenhum aluno cadastrado.</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

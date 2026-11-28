@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<div th:fragment="modalConfirmacao">
+    <!-- CSS Dedicado do Modal -->
+    <link rel="stylesheet" th:href="@{/modal-confirmacao.css}">
+
+    <!-- Overlay de Fundo Escuro -->
+    <div id="customConfirmOverlay" class="custom-modal-overlay">
+        <div class="custom-modal-card">
+            <div class="modal-header-tag">
+                NOVO <span>SIGA</span>
+            </div>
+
+            <div class="modal-icon-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+
+            <h3 id="customModalTitle" class="modal-title">Confirmação</h3>
+            <p id="customModalMessage" class="modal-message">Deseja realmente realizar esta ação?</p>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-modal-cancel" onclick="fecharModalConfirmacao()">Cancelar</button>
+                <button type="button" id="btnModalConfirmar" class="btn-modal-confirm">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Global do Modal -->
+    <script>
+        let urlDestinoConfirmacao = null;
+
+        function abrirConfirmacao(elemento, event) {
+            if (event) event.preventDefault();
+
+            // Pega a URL do link ou do atributo data-url
+            urlDestinoConfirmacao = elemento.getAttribute('href') || elemento.getAttribute('data-url');
+
+            const mensagem = elemento.getAttribute('data-confirm-message') || "Deseja realmente excluir este registro?";
+            const titulo = elemento.getAttribute('data-confirm-title') || "Confirmar Exclusão";
+
+            document.getElementById('customModalMessage').innerText = mensagem;
+            document.getElementById('customModalTitle').innerText = titulo;
+
+            const overlay = document.getElementById('customConfirmOverlay');
+            overlay.classList.add('active');
+        }
+
+        function fecharModalConfirmacao() {
+            const overlay = document.getElementById('customConfirmOverlay');
+            overlay.classList.remove('active');
+            urlDestinoConfirmacao = null;
+        }
+
+        document.getElementById('btnModalConfirmar')?.addEventListener('click', function () {
+            if (urlDestinoConfirmacao) {
+                window.location.href = urlDestinoConfirmacao;
+            }
+        });
+
+        // Fecha ao clicar fora do cartão
+        document.getElementById('customConfirmOverlay')?.addEventListener('click', function (e) {
+            if (e.target === this) {
+                fecharModalConfirmacao();
+            }
+        });
+    </script>
+</div>
+
+</body>
+</html>

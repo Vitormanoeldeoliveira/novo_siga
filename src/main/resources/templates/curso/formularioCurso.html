@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Cursos - Sistema Novo Siga</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link rel="stylesheet" th:href="@{/sidebar.css}">
+    <link rel="stylesheet" th:href="@{/curso/formularioCurso.css}"/>
+    <link rel="stylesheet" th:href="@{/cadastro.css}"/>
+</head>
+<body>
+
+<aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+<header th:replace="~{fragments/screenbar :: screenbar('Cadastro de cursos')}"></header>
+
+<div class="main-container">
+
+    <form class="badge-form-container" th:action="@{/cursos/salvar}" method="post" th:object="${curso}" novalidate>
+        <input type="hidden" name="idCurso" th:field="*{idCurso}">
+
+        <div class="card-single">
+
+            <!-- Campo Nome do Curso -->
+            <div class="field-box">
+                <label for="nomeCurso">Nome do Curso</label>
+                <input type="text" id="nomeCurso" name="nomeCurso" th:field="*{nomeCurso}" th:errorclass="input-error"
+                       placeholder="Ex: Análise e Desenvolvimento de Sistemas" required>
+                <div class="error-message" th:if="${#fields.hasErrors('nomeCurso')}">
+                    <span th:each="err : ${#fields.errors('nomeCurso')}" th:text="${err}"></span>
+                </div>
+            </div>
+
+            <!-- Campo Descrição -->
+            <div class="field-box">
+                <label for="descricaoCurso">Descrição</label>
+                <input type="text" id="descricaoCurso" name="descricaoCurso" th:field="*{descricaoCurso}"
+                       th:errorclass="input-error" placeholder="Breve descrição do curso" required>
+                <div class="error-message" th:if="${#fields.hasErrors('descricaoCurso')}">
+                    <span th:each="err : ${#fields.errors('descricaoCurso')}" th:text="${err}"></span>
+                </div>
+            </div>
+
+            <!-- Campo Carga Horária -->
+            <div class="field-box">
+                <label for="cargaHoraria">Carga Horária (horas)</label>
+                <input type="number" id="cargaHoraria" name="cargaHoraria" th:field="*{cargaHoraria}"
+                       th:errorclass="input-error" placeholder="Ex: 2400" min="1" required>
+                <div class="error-message" th:if="${#fields.hasErrors('cargaHoraria')}">
+                    <span th:each="err : ${#fields.errors('cargaHoraria')}" th:text="${err}"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ações do Formulário -->
+        <div class="form-actions">
+            <input type="submit" value="Cadastrar" class="btn-action btn-primary">
+            <a th:href="@{/cursos/listar}" class="btn-action btn-cancel">Cancelar</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

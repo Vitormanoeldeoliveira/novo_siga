@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Disciplinas - Sistema Novo Siga</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" th:href="@{/sidebar.css}">
+    <link rel="stylesheet" th:href="@{/disciplina/formularioDisciplina.css}"/>
+    <link rel="stylesheet" th:href="@{/cadastro.css}"/>
+</head>
+<body>
+
+<aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+<header th:replace="~{fragments/screenbar :: screenbar('Cadastro de disciplinas')}"></header>
+
+<div class="main-container">
+
+    <form class="badge-form-container" th:action="@{/disciplinas/salvar}" method="post" th:object="${disciplina}" novalidate>
+        <input type="hidden" name="idDisciplina" th:field="*{idDisciplina}">
+
+        <div class="card-single">
+
+            <!-- Linha dupla: Nome da Disciplina e Sigla -->
+            <div class="form-row-2">
+                <div class="field-box">
+                    <label for="nomeDisciplina">Nome da Disciplina</label>
+                    <input type="text" id="nomeDisciplina" name="nomeDisciplina" th:field="*{nomeDisciplina}"
+                           th:errorclass="input-error" placeholder="Ex: Programação Web" required>
+                    <div class="error-message" th:if="${#fields.hasErrors('nomeDisciplina')}">
+                        <span th:each="err : ${#fields.errors('nomeDisciplina')}" th:text="${err}"></span>
+                    </div>
+                </div>
+
+                <div class="field-box sigla-box">
+                    <label for="siglaDisciplina">Sigla</label>
+                    <input type="text" id="siglaDisciplina" name="siglaDisciplina" th:field="*{siglaDisciplina}"
+                           th:errorclass="input-error" placeholder="Ex: PW3" maxlength="6" required>
+                    <div class="error-message" th:if="${#fields.hasErrors('siglaDisciplina')}">
+                        <span th:each="err : ${#fields.errors('siglaDisciplina')}" th:text="${err}"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Linha dupla: Carga Horária e Professor -->
+            <div class="form-row-2">
+                <div class="field-box">
+                    <label for="cargaHoraria">Carga Horária (horas)</label>
+                    <input type="number" id="cargaHoraria" name="cargaHoraria" th:field="*{cargaHoraria}"
+                           th:errorclass="input-error" placeholder="Ex: 80" min="1" required>
+                    <div class="error-message" th:if="${#fields.hasErrors('cargaHoraria')}">
+                        <span th:each="err : ${#fields.errors('cargaHoraria')}" th:text="${err}"></span>
+                    </div>
+                </div>
+
+                <div class="field-box">
+                    <label for="idProfessor">Professor Responsável</label>
+                    <select id="idProfessor" th:field="*{professor}" th:errorclass="input-error" required>
+                        <option value="" disabled selected>Selecione o Professor</option>
+                        <option th:each="professor : ${professores}"
+                                th:text="${professor.nomeProfessor}"
+                                th:value="${professor.idProfessor}"></option>
+                    </select>
+                    <div class="error-message" th:if="${#fields.hasErrors('professor')}">
+                        <span th:each="err : ${#fields.errors('professor')}" th:text="${err}"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seleção de Cursos (Checkboxes circulares) -->
+            <div class="field-box">
+                <label>Cursos Vinculados</label>
+                <div class="checkbox-container" th:classappend="${#fields.hasErrors('cursos')} ? 'input-error' : ''">
+                    <div th:each="curso : ${cursos}">
+                        <label class="circle-checkbox">
+                            <input type="checkbox"
+                                   th:field="*{cursos}"
+                                   th:value="${curso.idCurso}"/>
+                            <span class="checkmark"></span>
+                            <span class="label-text" th:text="${curso.nomeCurso}"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="error-message" th:if="${#fields.hasErrors('cursos')}">
+                    <span th:each="err : ${#fields.errors('cursos')}" th:text="${err}"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ações do Formulário -->
+        <div class="form-actions">
+            <input type="submit" value="Cadastrar" class="btn-action btn-primary">
+            <a th:href="@{/disciplinas/listar}" class="btn-action btn-cancel">Cancelar</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

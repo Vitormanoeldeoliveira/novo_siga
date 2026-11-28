@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Pedidos - Sistema Novo Siga</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link rel="stylesheet" th:href="@{/sidebar.css}">
+    <link rel="stylesheet" th:href="@{/tabelas.css}"/>
+    <link rel="stylesheet" th:href="@{/pedido/listarPedidos.css}"/>
+</head>
+<body>
+
+<aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+<header th:replace="~{fragments/screenbar :: screenbar('Lista de pedidos')}"></header>
+
+<div class="container">
+    <div class="page-header">
+        <a th:href="@{/home}" class="btn-return" title="Voltar para a Home">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <a href="/pedidos/criar" class="btn-add" title="Novo pedido">
+            <i class="fas fa-plus"></i>
+        </a>
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+            <tr>
+                <th>Data</th>
+                <th>Aluno</th>
+                <th>Itens</th>
+                <th>Total</th>
+                <th class="col-toggle"></th>
+            </tr>
+            </thead>
+            <tbody>
+            <th:block th:each="pedido : ${pedidos}">
+                <tr class="pedido-row" role="button" tabindex="0" aria-expanded="false"
+                    th:attr="aria-controls=${'itens-' + pedido.idPedido}"
+                    onclick="togglePedido(this)"
+                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePedido(this);}">
+                    <td th:text="${pedido.dataPedido != null ? #temporals.format(pedido.dataPedido, 'dd/MM/yyyy') : '-'}"></td>
+                    <td th:text="${pedido.nomeAluno != null ? pedido.nomeAluno : '-'}"></td>
+                    <td th:text="${pedido.quantidadeItens}"></td>
+                    <td th:text="${pedido.totalPedido != null ? #numbers.formatCurrency(pedido.totalPedido) : '-'}"></td>
+                    <td class="col-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></td>
+                </tr>
+                <tr class="pedido-detail" hidden th:id="${'itens-' + pedido.idPedido}">
+                    <td colspan="5">
+                        <div class="itens-panel" th:with="itens=${itensPorPedido.get(pedido.idPedido)}">
+                            <th:block th:if="${itens != null and !#lists.isEmpty(itens)}">
+                                <div class="item-head">
+                                    <span>Produto</span>
+                                    <span>Quantidade</span>
+                                    <span>Preço</span>
+                                    <span>Subtotal</span>
+                                </div>
+                                <div class="item-line" th:each="item : ${itens}">
+                                    <span th:text="${item.descricaoProduto}"></span>
+                                    <span th:text="${item.quantidade}"></span>
+                                    <span th:text="${item.preco != null ? #numbers.formatCurrency(item.preco) : '-'}"></span>
+                                    <span th:text="${item.subtotal != null ? #numbers.formatCurrency(item.subtotal) : '-'}"></span>
+                                </div>
+                            </th:block>
+                            <p class="itens-vazio" th:if="${itens == null or #lists.isEmpty(itens)}">Este pedido não tem itens.</p>
+                        </div>
+                    </td>
+                </tr>
+            </th:block>
+            <tr th:if="${#lists.isEmpty(pedidos)}">
+                <td colspan="5" class="empty-state">Nenhum pedido cadastrado ainda.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<script>
+    function togglePedido(row) {
+        const detail = document.getElementById(row.getAttribute("aria-controls"));
+        const aberto = row.getAttribute("aria-expanded") === "true";
+        row.setAttribute("aria-expanded", String(!aberto));
+        row.classList.toggle("is-open", !aberto);
+        detail.hidden = aberto;
+    }
+</script>
+</body>
+</html>

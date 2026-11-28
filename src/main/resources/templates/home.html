@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Sistema Novo Siga</title>
+    <!-- FontAwesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link rel="stylesheet" th:href="@{/sidebar.css}">
+    <link rel="stylesheet" th:href="@{/home.css}">
+</head>
+<body>
+
+<aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+<header th:replace="~{fragments/screenbar :: screenbar('Início')}"></header>
+
+<div class="cards-grid">
+    <a href="/alunos/listar" class="card">
+        <span class="icon-wrap"><i class="fas fa-user-graduate"></i></span>
+        <span class="card-copy">
+            <span class="card-title">Gerenciar alunos</span>
+            <span class="card-text">Visualize, cadastre, altere ou exclua registros de alunos.</span>
+        </span>
+        <span class="card-action">Abrir <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+    <a href="/cursos/listar" class="card">
+        <span class="icon-wrap"><i class="fas fa-graduation-cap"></i></span>
+        <span class="card-copy">
+            <span class="card-title">Gerenciar cursos</span>
+            <span class="card-text">Visualize, cadastre, altere ou exclua os cursos oferecidos.</span>
+        </span>
+        <span class="card-action">Abrir <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+    <a href="/professores/listar" class="card">
+        <span class="icon-wrap"><i class="fas fa-chalkboard-teacher"></i></span>
+        <span class="card-copy">
+            <span class="card-title">Gerenciar professores</span>
+            <span class="card-text">Visualize, cadastre, altere ou exclua o corpo docente.</span>
+        </span>
+        <span class="card-action">Abrir <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+    <a href="/disciplinas/listar" class="card">
+        <span class="icon-wrap"><i class="fas fa-book"></i></span>
+        <span class="card-copy">
+            <span class="card-title">Gerenciar disciplinas</span>
+            <span class="card-text">Visualize, cadastre, altere ou exclua as grades disciplinares.</span>
+        </span>
+        <span class="card-action">Abrir <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+    <a href="/produtos/listar" class="card">
+        <span class="icon-wrap"><i class="fas fa-box-open"></i></span>
+        <span class="card-copy">
+            <span class="card-title">Gerenciar produtos</span>
+            <span class="card-text">Visualize, cadastre, altere ou exclua os produtos do sistema.</span>
+        </span>
+        <span class="card-action">Abrir <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+    <a href="/pedidos/listar" class="card">
+        <span class="icon-wrap"><i class="fas fa-cart-shopping"></i></span>
+        <span class="card-copy">
+            <span class="card-title">Gerenciar pedidos</span>
+            <span class="card-text">Visualize, crie e acompanhe as solicitações e pedidos.</span>
+        </span>
+        <span class="card-action">Abrir <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+    <a href="/alunos/alunos-por-curso" class="card">
+        <span class="icon-wrap"><i class="fas fa-users"></i></span>
+        <span class="card-copy">
+            <span class="card-title">Alunos por curso</span>
+            <span class="card-text">Veja os alunos e seus respectivos cursos.</span>
+        </span>
+        <span class="card-action">Abrir <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+    <a href="/relatorios/alunos" class="card">
+        <span class="icon-wrap"><i class="fas fa-file-pdf"></i></span>
+        <span class="card-copy">
+            <span class="card-title">Gerar relatórios</span>
+            <span class="card-text">Visualize os dados dos alunos e gere relatórios em PDF.</span>
+        </span>
+        <span class="card-action">Abrir <i class="fas fa-arrow-right"></i></span>
+    </a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<aside th:fragment="sidebar" class="sidebar" id="appSidebar">
+    <div class="sidebar-header">
+        <a th:href="@{/home}" class="logo">
+            <span class="logo-mark">N</span>
+            <span class="logo-text">Novo Siga</span>
+        </a>
+    </div>
+
+    <nav class="sidebar-nav">
+        <ul class="nav-list">
+            <li class="nav-item">
+                <a th:href="@{/home}" class="nav-link" data-tip="Início">
+                    <span class="nav-link-content">
+                        <i class="fas fa-home"></i>
+                        <span class="nav-label">Início</span>
+                    </span>
+                </a>
+            </li>
+
+            <li class="nav-item has-menu">
+                <button type="button" class="nav-link" onclick="toggleDropdown(this)" aria-expanded="false">
+                    <span class="nav-link-content">
+                        <i class="fas fa-user-graduate"></i>
+                        <span class="nav-label">Aluno</span>
+                    </span>
+                    <i class="fas fa-chevron-down arrow-icon"></i>
+                </button>
+                <ul class="submenu">
+                    <li class="submenu-title">Aluno</li>
+                    <li><a th:href="@{/alunos/listar}"><i class="fas fa-list"></i> Listar alunos</a></li>
+                    <li><a th:href="@{/alunos/criar}"><i class="fas fa-plus"></i> Novo aluno</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item has-menu">
+                <button type="button" class="nav-link" onclick="toggleDropdown(this)" aria-expanded="false">
+                    <span class="nav-link-content">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span class="nav-label">Curso</span>
+                    </span>
+                    <i class="fas fa-chevron-down arrow-icon"></i>
+                </button>
+                <ul class="submenu">
+                    <li class="submenu-title">Curso</li>
+                    <li><a th:href="@{/cursos/listar}"><i class="fas fa-list"></i> Listar cursos</a></li>
+                    <li><a th:href="@{/cursos/criar}"><i class="fas fa-plus"></i> Novo curso</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item has-menu">
+                <button type="button" class="nav-link" onclick="toggleDropdown(this)" aria-expanded="false">
+                    <span class="nav-link-content">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span class="nav-label">Professor</span>
+                    </span>
+                    <i class="fas fa-chevron-down arrow-icon"></i>
+                </button>
+                <ul class="submenu">
+                    <li class="submenu-title">Professor</li>
+                    <li><a th:href="@{/professores/listar}"><i class="fas fa-list"></i> Listar professores</a></li>
+                    <li><a th:href="@{/professores/criar}"><i class="fas fa-plus"></i> Novo professor</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item has-menu">
+                <button type="button" class="nav-link" onclick="toggleDropdown(this)" aria-expanded="false">
+                    <span class="nav-link-content">
+                        <i class="fas fa-book"></i>
+                        <span class="nav-label">Disciplina</span>
+                    </span>
+                    <i class="fas fa-chevron-down arrow-icon"></i>
+                </button>
+                <ul class="submenu">
+                    <li class="submenu-title">Disciplina</li>
+                    <li><a th:href="@{/disciplinas/listar}"><i class="fas fa-list"></i> Listar disciplinas</a></li>
+                    <li><a th:href="@{/disciplinas/criar}"><i class="fas fa-plus"></i> Nova disciplina</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item has-menu">
+                <button type="button" class="nav-link" onclick="toggleDropdown(this)" aria-expanded="false">
+                    <span class="nav-link-content">
+                        <i class="fas fa-box-open"></i>
+                        <span class="nav-label">Produto</span>
+                    </span>
+                    <i class="fas fa-chevron-down arrow-icon"></i>
+                </button>
+                <ul class="submenu">
+                    <li class="submenu-title">Produto</li>
+                    <li><a th:href="@{/produtos/listar}"><i class="fas fa-list"></i> Listar produtos</a></li>
+                    <li><a th:href="@{/produtos/criar}"><i class="fas fa-plus"></i> Novo produto</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item has-menu">
+                <button type="button" class="nav-link" onclick="toggleDropdown(this)" aria-expanded="false">
+                    <span class="nav-link-content">
+                        <i class="fas fa-cart-shopping"></i>
+                        <span class="nav-label">Pedido</span>
+                    </span>
+                    <i class="fas fa-chevron-down arrow-icon"></i>
+                </button>
+                <ul class="submenu">
+                    <li class="submenu-title">Pedido</li>
+                    <li><a th:href="@{/pedidos/listar}"><i class="fas fa-list"></i> Listar pedidos</a></li>
+                    <li><a th:href="@{/pedidos/criar}"><i class="fas fa-plus"></i> Novo pedido</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <button type="button" class="side-toggle" id="sideToggle" aria-expanded="false" aria-label="Expandir menu">
+        <i class="fas fa-chevron-right"></i>
+    </button>
+
+    <div class="sidebar-footer">
+        <div class="user-info">
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="user-details">
+                <span class="user-label">Conectado como</span>
+                <span class="user-name" th:text="${#authentication.name}">usuario</span>
+            </div>
+        </div>
+        <form th:action="@{/logout}" method="post" class="logout-form">
+            <button type="submit" class="logout-btn" title="Encerrar sessão">
+                <i class="fas fa-right-from-bracket"></i>
+            </button>
+        </form>
+    </div>
+
+    <script>
+        (function () {
+            const sidebar = document.getElementById("appSidebar");
+            const toggle = document.getElementById("sideToggle");
+            const storageKey = "novosiga-sidebar";
+
+            function apply(expanded) {
+                sidebar.classList.toggle("is-expanded", expanded);
+                document.documentElement.classList.toggle("sidebar-expanded", expanded);
+                toggle.setAttribute("aria-expanded", String(expanded));
+                toggle.setAttribute("aria-label", expanded ? "Recolher menu" : "Expandir menu");
+                toggle.querySelector("i").className = expanded ? "fas fa-chevron-left" : "fas fa-chevron-right";
+                if (!expanded) {
+                    sidebar.querySelectorAll(".has-menu.open").forEach((item) => {
+                        item.classList.remove("open");
+                        const button = item.querySelector(".nav-link");
+                        if (button) button.setAttribute("aria-expanded", "false");
+                    });
+                }
+                localStorage.setItem(storageKey, expanded ? "expanded" : "collapsed");
+            }
+
+            window.toggleDropdown = function (element) {
+                if (!sidebar.classList.contains("is-expanded")) return;
+                const item = element.parentElement;
+                const willOpen = !item.classList.contains("open");
+                sidebar.querySelectorAll(".has-menu.open").forEach((openItem) => {
+                    openItem.classList.remove("open");
+                    const button = openItem.querySelector(".nav-link");
+                    if (button) button.setAttribute("aria-expanded", "false");
+                });
+                if (willOpen) {
+                    item.classList.add("open");
+                    element.setAttribute("aria-expanded", "true");
+                }
+            };
+
+            sidebar.querySelectorAll(".has-menu").forEach((item) => {
+                item.addEventListener("mouseenter", () => {
+                    if (sidebar.classList.contains("is-expanded")) return;
+                    const menu = item.querySelector(".submenu");
+                    menu.style.display = "flex";
+                    menu.style.top = "0px";
+                    const overflow = menu.getBoundingClientRect().bottom - (window.innerHeight - 12);
+                    if (overflow > 0) menu.style.top = (-overflow) + "px";
+                    menu.style.display = "";
+                });
+            });
+
+            apply(localStorage.getItem(storageKey) === "expanded");
+            toggle.addEventListener("click", () => apply(!sidebar.classList.contains("is-expanded")));
+        })();
+    </script>
+</aside>
+
+</body>
+</html>

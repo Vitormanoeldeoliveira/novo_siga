@@ -1,0 +1,136 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f6f8;
+    color: #1a1a1a;
+    min-height: 100vh;
+    padding: 40px 24px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin-left: var(--sidebar-offset);
+}
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.btn-add,
+.btn-return {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: center;
+}
+
+thead th,
+tbody td {
+    padding: 14px 16px;
+    font-size: 0.9rem;
+}
+
+.table-card {
+    background: #ffffff;
+    border: 1px solid #d5dee6;
+    overflow: hidden;
+}
+
+.col-toggle {
+    width: 48px;
+}
+
+.pedido-row {
+    cursor: pointer;
+}
+
+.pedido-row .fa-chevron-down {
+    color: #405060;
+    transition: transform 0.15s ease;
+}
+
+.pedido-row.is-open .fa-chevron-down {
+    transform: rotate(180deg);
+}
+
+.pedido-row.is-open td {
+    background: #f4f7f9;
+    border-bottom: 0;
+}
+
+tr.pedido-detail[hidden] {
+    display: none;
+}
+
+tr.pedido-detail:hover,
+tr.pedido-detail td {
+    background: #f7fafc;
+    text-align: left;
+}
+
+.itens-panel {
+    margin: 0 8px 12px;
+    padding: 12px 14px;
+    background: #ffffff;
+    border: 1px solid #d5dee6;
+    border-radius: 4px;
+}
+
+.item-head,
+.item-line {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 12px;
+    align-items: center;
+}
+
+.item-head {
+    padding-bottom: 8px;
+    color: #405060;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.item-line {
+    padding: 8px 0;
+    border-top: 1px solid #e6eef3;
+    color: #2c3944;
+}
+
+.item-head span:not(:first-child),
+.item-line span:not(:first-child) {
+    text-align: right;
+}
+
+.itens-vazio {
+    margin: 4px 0 0;
+    color: #405060;
+    font-weight: 600;
+}

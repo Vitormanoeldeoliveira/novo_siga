@@ -1,0 +1,462 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f6f8;
+    color: #1a1a1a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    margin-left: var(--sidebar-offset);
+    width: calc(100% - 250px);
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+h1 {
+    color: #1a1a1a;
+    font-size: 2.3rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+    text-align: center;
+    width: 100%;
+}
+
+h1 span {
+    color: #b30000;
+}
+
+.badge-form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.cards-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 24px;
+    width: 100%;
+}
+
+/* Base dos Cartões */
+.card-face {
+    background-color: #ffffff;
+    border: 6px solid #b30000;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    position: relative;
+}
+
+/* LADO ESQUERDO: Centralizado Verticalmente */
+.card-left {
+    width: 440px;
+    min-width: 420px;
+    min-height: 560px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+}
+
+.section-group {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+.section-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #b30000;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-bottom: 1.5px solid #fee2e2;
+    padding-bottom: 6px;
+}
+
+/* Caixas dos campos com labels flutuantes */
+.field-box {
+    position: relative;
+    width: 100%;
+}
+
+.field-box label {
+    position: absolute;
+    top: -9px;
+    left: 14px;
+    background: #ffffff;
+    padding: 0 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #2b2b2b;
+    z-index: 2;
+    white-space: nowrap;
+}
+
+select {
+    width: 100%;
+    height: 52px;
+    padding: 12px 40px 12px 16px;
+    font-size: 0.98rem;
+    border: 1.6px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    outline: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-size: 13px;
+    background-position: calc(100% - 16px) center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+select:focus {
+    border-color: #b30000;
+    box-shadow: 0 0 0 3px rgba(179, 0, 0, 0.16);
+}
+
+/* Seletor Numérico Personalizado com Botões (+ / -) */
+.custom-qty-wrapper {
+    display: flex;
+    align-items: center;
+    height: 52px;
+    border: 1.6px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.custom-qty-wrapper:focus-within {
+    border-color: #b30000;
+    box-shadow: 0 0 0 3px rgba(179, 0, 0, 0.16);
+}
+
+.custom-qty-wrapper input[type="number"] {
+    flex: 1;
+    height: 100%;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    outline: none;
+    -moz-appearance: textfield;
+}
+
+/* Oculta as setinhas cinzas nativas do browser */
+.custom-qty-wrapper input[type="number"]::-webkit-outer-spin-button,
+.custom-qty-wrapper input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.btn-step-qty {
+    width: 48px;
+    height: 100%;
+    border: none;
+    background-color: #f8fafc;
+    color: #334155;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.btn-step-qty:hover {
+    background-color: #b30000;
+    color: #ffffff;
+}
+
+/* Botão de Adicionar Item */
+.btn-add-item {
+    width: 100%;
+    height: 50px;
+    background-color: #ffffff;
+    color: #b30000;
+    border: 2px solid #b30000;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.btn-add-item:hover {
+    background-color: #b30000;
+    color: #ffffff;
+}
+
+/* LADO DIREITO: Tabela Expandida */
+.card-right {
+    flex: 1;
+    min-height: 560px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.table-wrap {
+    flex: 1;
+    min-height: 380px;
+    max-height: 420px;
+    overflow-y: auto;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    margin: 14px 0 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.table-wrap::-webkit-scrollbar {
+    width: 6px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+thead th {
+    position: sticky;
+    top: 0;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 14px 10px;
+    border-bottom: 3px solid #b30000;
+    z-index: 2;
+}
+
+tbody tr {
+    border-bottom: 1px solid #f1f5f9;
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+tbody td {
+    padding: 12px 8px;
+    font-size: 0.9rem;
+    color: #2b2b2b;
+    vertical-align: middle;
+}
+
+.product-name-cell {
+    font-weight: 600;
+    text-align: left;
+    padding-left: 14px;
+}
+
+.item-thumb {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    display: block;
+    margin: 0 auto;
+}
+
+.item-thumb-placeholder {
+    width: 42px;
+    height: 42px;
+    background-color: #fee2e2;
+    color: #b30000;
+    font-weight: 700;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+/* Controles de Quantidade na Tabela */
+.quantity-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #f8fafc;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+}
+
+.btn-qty {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    color: #1e293b;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-qty:hover {
+    background-color: #b30000;
+    color: #ffffff;
+    border-color: #b30000;
+}
+
+.qty-number {
+    font-weight: 700;
+    min-width: 22px;
+    font-size: 0.92rem;
+}
+
+.btn-delete-row {
+    background: transparent;
+    border: none;
+    color: #dc2626;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.btn-delete-row:hover {
+    transform: scale(1.2);
+}
+
+.empty-state {
+    padding: 90px 16px !important;
+    color: #94a3b8;
+    font-style: italic;
+    font-size: 1rem;
+}
+
+/* Total do Pedido */
+.total-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 16px 20px;
+    background-color: #fff5f5;
+    border: 1.5px solid #fecaca;
+    border-radius: 8px;
+}
+
+.total-label {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #475569;
+}
+
+.total-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #b30000;
+}
+
+/* Botões de Ação Centralizados */
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+    width: 100%;
+}
+
+.btn-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 440px;
+    max-width: 100%;
+    height: 52px;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    text-align: center;
+    text-decoration: none;
+    margin: 0 auto;
+}
+
+.btn-action.btn-primary {
+    background-color: #b30000;
+    border: 1.5px solid #8c0000;
+    box-shadow: 0 4px 12px rgba(179, 0, 0, 0.22);
+}
+
+.btn-action.btn-primary:hover {
+    background-color: #8c0000;
+    box-shadow: 0 6px 16px rgba(140, 0, 0, 0.32);
+    transform: translateY(-2px);
+}
+
+.btn-action.btn-cancel {
+    background-color: #556980 !important;
+    border: 1.5px solid #405063 !important;
+    box-shadow: 0 4px 12px rgba(85, 105, 128, 0.2) !important;
+}
+
+.btn-action.btn-cancel:hover {
+    background-color: #405063 !important;
+    box-shadow: 0 6px 16px rgba(64, 80, 99, 0.3) !important;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 1100px) {
+    .cards-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+    .card-left,
+    .card-right {
+        width: 100%;
+        max-width: 580px;
+    }
+}

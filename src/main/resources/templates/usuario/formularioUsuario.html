@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Usuários - Sistema Novo Siga</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/usuario/formularioUsuario.css}"/>
+</head>
+<body>
+
+<div class="signup-split">
+    <section class="signup-visual">
+        <img class="visual-photo" th:src="@{/img/fatec-campus.jpg}" src="/img/fatec-campus.jpg" alt="Campus de uma faculdade de tecnologia">
+        <div class="visual-shade"></div>
+        <div class="visual-brand">
+            <img th:src="@{/img/fatec-logo.png}" src="/img/fatec-logo.png" alt="Fatec — Faculdade de Tecnologia">
+        </div>
+        <div class="visual-copy">
+            <p class="visual-kicker">Novo Siga</p>
+            <h1>Crie seu acesso à Faculdade de Tecnologia</h1>
+        </div>
+    </section>
+
+    <section class="signup-panel">
+        <div class="panel-inner">
+            <header class="panel-header">
+                <p class="panel-kicker">Cadastro</p>
+                <h2>Criar usuário</h2>
+                <p class="panel-lead">Informe seus dados para acessar o sistema.</p>
+            </header>
+
+            <form id="formUsuario" th:action="@{/usuarios/salvar}" method="POST" th:object="${usuario}" novalidate>
+                <div class="field-box">
+                    <label for="nomeUsuario">Nome completo</label>
+                    <input type="text" id="nomeUsuario" th:field="*{nomeUsuario}"
+                           th:errorclass="input-error" placeholder="Ex: Maria Silva" required>
+                    <div class="error-message" th:if="${#fields.hasErrors('nomeUsuario')}">
+                        <span th:each="err : ${#fields.errors('nomeUsuario')}" th:text="${err}"></span>
+                    </div>
+                </div>
+
+                <div class="field-box">
+                    <label for="cpfUsuario">CPF</label>
+                    <input type="text" id="cpfUsuario" th:field="*{cpfUsuario}"
+                           th:errorclass="input-error" maxlength="14" placeholder="000.000.000-00" autocomplete="off"
+                           required>
+                    <div id="cpfJsError" class="field-error-text">CPF inválido</div>
+                    <div class="error-message" th:if="${#fields.hasErrors('cpfUsuario')}">
+                        <span th:each="err : ${#fields.errors('cpfUsuario')}" th:text="${err}"></span>
+                    </div>
+                </div>
+
+                <div class="field-box">
+                    <label for="loginUsuario">Login</label>
+                    <input type="text" id="loginUsuario" th:field="*{loginUsuario}"
+                           th:errorclass="input-error" placeholder="usuario" required>
+                    <div class="error-message" th:if="${#fields.hasErrors('loginUsuario')}">
+                        <span th:each="err : ${#fields.errors('loginUsuario')}" th:text="${err}"></span>
+                    </div>
+                </div>
+
+                <div class="field-box">
+                    <label for="senhaUsuario">Senha</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="senhaUsuario" th:field="*{senhaUsuario}"
+                               th:errorclass="input-error" placeholder="Digite sua senha de acesso"
+                               autocomplete="new-password" required>
+                        <button type="button" id="toggleSenhaBtn" class="toggle-password-btn"
+                                aria-label="Mostrar ou ocultar senha">
+                            <i class="fas fa-eye" id="toggleSenhaIcon"></i>
+                        </button>
+                    </div>
+
+                    <div class="password-rules-box" id="passwordRulesBox">
+                        <p class="rules-title">Sua senha deve conter:</p>
+                        <ul class="rules-list">
+                            <li id="rule-length" class="rule-item">
+                                <i class="fas fa-circle-xmark"></i> Mínimo de 8 caracteres
+                            </li>
+                            <li id="rule-upper" class="rule-item">
+                                <i class="fas fa-circle-xmark"></i> Ao menos uma letra maiúscula (A-Z)
+                            </li>
+                            <li id="rule-lower" class="rule-item">
+                                <i class="fas fa-circle-xmark"></i> Ao menos uma letra minúscula (a-z)
+                            </li>
+                            <li id="rule-number" class="rule-item">
+                                <i class="fas fa-circle-xmark"></i> Ao menos um número (0-9)
+                            </li>
+                            <li id="rule-special" class="rule-item">
+                                <i class="fas fa-circle-xmark"></i> Ao menos um símbolo especial (!@#$%&amp;*...)
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="error-message" th:if="${#fields.hasErrors('senhaUsuario')}">
+                        <span th:each="err : ${#fields.errors('senhaUsuario')}" th:text="${err}"></span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="btnSalvar" class="btn-action">Cadastrar</button>
+                    <a th:href="@{/novosiga}" class="btn-ghost">Voltar</a>
+                </div>
+            </form>
+
+            <p class="footer-links">
+                <span>Já possui acesso?</span>
+                <a th:href="@{/login}">Entrar</a>
+            </p>
+        </div>
+    </section>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const cpfInput = document.getElementById("cpfUsuario");
+        const cpfJsError = document.getElementById("cpfJsError");
+
+        function formatarCPF(valor) {
+            const apenasNumeros = valor.replace(/\D/g, "").slice(0, 11);
+            return apenasNumeros
+                .replace(/^(\d{3})(\d)/, "$1.$2")
+                .replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3")
+                .replace(/^(\d{3})\.(\d{3})\.(\d{3})(\d{1,2})$/, "$1.$2.$3-$4");
+        }
+
+        function validarCPF(cpfLimpo) {
+            if (!cpfLimpo || cpfLimpo.length !== 11) return false;
+            if (/^(\d)\1{10}$/.test(cpfLimpo)) return false;
+
+            let soma = 0;
+            for (let i = 0; i < 9; i++) {
+                soma += parseInt(cpfLimpo.charAt(i)) * (10 - i);
+            }
+            let resto = (soma * 10) % 11;
+            if (resto === 10 || resto === 11) resto = 0;
+            if (resto !== parseInt(cpfLimpo.charAt(9))) return false;
+
+            soma = 0;
+            for (let i = 0; i < 10; i++) {
+                soma += parseInt(cpfLimpo.charAt(i)) * (11 - i);
+            }
+            resto = (soma * 10) % 11;
+            if (resto === 10 || resto === 11) resto = 0;
+            if (resto !== parseInt(cpfLimpo.charAt(10))) return false;
+
+            return true;
+        }
+
+        function checarEstadoCPF() {
+            const digitos = cpfInput.value.replace(/\D/g, "");
+
+            if (digitos.length === 0) {
+                cpfInput.classList.remove("input-error");
+                cpfJsError.classList.remove("active-error");
+                return true;
+            }
+
+            if (digitos.length === 11) {
+                if (!validarCPF(digitos)) {
+                    cpfInput.classList.add("input-error");
+                    cpfJsError.classList.add("active-error");
+                    return false;
+                } else {
+                    cpfInput.classList.remove("input-error");
+                    cpfJsError.classList.remove("active-error");
+                    return true;
+                }
+            } else {
+                cpfInput.classList.add("input-error");
+                cpfJsError.classList.add("active-error");
+                return false;
+            }
+        }
+
+        cpfInput.addEventListener("input", (e) => {
+            e.target.value = formatarCPF(e.target.value);
+            const digitos = e.target.value.replace(/\D/g, "");
+
+            if (digitos.length === 11) {
+                checarEstadoCPF();
+            } else {
+                cpfInput.classList.remove("input-error");
+                cpfJsError.classList.remove("active-error");
+            }
+        });
+
+        cpfInput.addEventListener("blur", checarEstadoCPF);
+
+        const senhaInput = document.getElementById("senhaUsuario");
+        const toggleBtn = document.getElementById("toggleSenhaBtn");
+        const toggleIcon = document.getElementById("toggleSenhaIcon");
+
+        toggleBtn.addEventListener("click", () => {
+            const isPassword = senhaInput.type === "password";
+            senhaInput.type = isPassword ? "text" : "password";
+            toggleIcon.classList.toggle("fa-eye", !isPassword);
+            toggleIcon.classList.toggle("fa-eye-slash", isPassword);
+        });
+
+        const rulesBox = document.getElementById("passwordRulesBox");
+        const ruleLength = document.getElementById("rule-length");
+        const ruleUpper = document.getElementById("rule-upper");
+        const ruleLower = document.getElementById("rule-lower");
+        const ruleNumber = document.getElementById("rule-number");
+        const ruleSpecial = document.getElementById("rule-special");
+
+        senhaInput.addEventListener("focus", () => {
+            rulesBox.style.display = "block";
+        });
+
+        function setRuleStatus(element, isValid) {
+            const icon = element.querySelector("i");
+            if (isValid) {
+                element.classList.add("valid");
+                icon.className = "fas fa-circle-check";
+            } else {
+                element.classList.remove("valid");
+                icon.className = "fas fa-circle-xmark";
+            }
+        }
+
+        function checarSenhaValida(valor) {
+            const hasLength = valor.length >= 8;
+            const hasUpper = /[A-Z]/.test(valor);
+            const hasLower = /[a-z]/.test(valor);
+            const hasNumber = /[0-9]/.test(valor);
+            const hasSpecial = /[^A-Za-z0-9]/.test(valor);
+
+            setRuleStatus(ruleLength, hasLength);
+            setRuleStatus(ruleUpper, hasUpper);
+            setRuleStatus(ruleLower, hasLower);
+            setRuleStatus(ruleNumber, hasNumber);
+            setRuleStatus(ruleSpecial, hasSpecial);
+
+            return hasLength && hasUpper && hasLower && hasNumber && hasSpecial;
+        }
+
+        senhaInput.addEventListener("input", (e) => {
+            checarSenhaValida(e.target.value);
+        });
+
+        if (senhaInput.value.length > 0) {
+            rulesBox.style.display = "block";
+            checarSenhaValida(senhaInput.value);
+        }
+    });
+</script>
+</body>
+</html>

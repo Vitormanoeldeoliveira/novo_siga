@@ -1,0 +1,195 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f6f8;
+    color: #1a1a1a;
+    min-height: 100vh;
+    padding: 40px 24px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    /* COMPENSAÇÃO DA SIDEBAR FIXA PARA CENTRALIZAR NA ÁREA ÚTIL */
+    margin-left: var(--sidebar-offset);
+    width: calc(100% - 250px);
+}
+
+/* Container principal centralizado */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Topo: Título e Botões */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.page-title {
+    color: #1a1a1a;
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* Botões quadrados compactos */
+.btn-square {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #b30000;
+    color: #ffffff;
+    text-decoration: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 6px rgba(179, 0, 0, 0.25);
+    transition: all 0.2s ease;
+}
+
+.btn-square:hover {
+    background-color: #8c0000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(140, 0, 0, 0.35);
+}
+
+/* Card da Tabela */
+.table-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    border: 1px solid #eef0f2;
+    overflow: hidden;
+    width: 100%;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: center;
+}
+
+/* Cabeçalho centralizado escuro com borda vermelha */
+thead th {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 16px 20px;
+    border-bottom: 3px solid #b30000;
+    letter-spacing: 0.3px;
+    text-align: center;
+}
+
+/* Linhas de dados centralizadas */
+tbody tr {
+    border-bottom: 1px solid #f7f8f9;
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background-color: #fafbfc;
+}
+
+tbody td {
+    padding: 14px 20px;
+    font-size: 0.9rem;
+    color: #2b2b2b;
+    vertical-align: middle;
+    text-align: center;
+}
+
+/* Ações centralizadas com ícones */
+.actions-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+}
+
+/* Editar */
+.btn-edit {
+    color: #4a5568;
+}
+
+.btn-edit:hover {
+    color: #1a1a1a;
+    background-color: #edf2f7;
+}
+
+/* Excluir */
+.btn-delete-action {
+    color: #b30000 !important;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-delete-action i {
+    color: #b30000 !important;
+}
+
+.btn-delete-action:hover {
+    background-color: #fee2e2;
+}
+
+.btn-delete-action:hover i {
+    color: #8c0000 !important;
+}
+
+.empty-state {
+    padding: 40px 20px;
+    color: #888;
+    font-size: 0.95rem;
+    font-style: italic;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    body {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px 14px;
+    }
+}

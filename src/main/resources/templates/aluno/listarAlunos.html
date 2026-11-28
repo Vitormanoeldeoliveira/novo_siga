@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Alunos</title>
+    <!-- FontAwesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" th:href="@{/sidebar.css}">
+    <link rel="stylesheet" th:href="@{/aluno/listarAlunos.css}" />
+    <link rel="stylesheet" th:href="@{/tabelas.css}" />
+</head>
+<body>
+
+<aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+<header th:replace="~{fragments/screenbar :: screenbar('Lista de alunos')}"></header>
+<div th:replace="~{fragments/modal-confirmacao :: modalConfirmacao}"></div>
+
+<div class="container">
+    <!-- Topo alinhado à esquerda com o início da tabela -->
+    <div class="page-header">
+        <a th:href="@{/home}" class="btn-return" title="Voltar para a Home">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <a href="/alunos/criar" class="btn-add" title="Cadastrar Novo Aluno">
+            <i class="fas fa-plus"></i>
+        </a>
+    </div>
+
+    <!-- Tabela estilizada -->
+    <div class="table-card">
+        <table>
+            <thead>
+            <tr>
+                <th style="width: 70px;">Foto</th>
+                <th>Nome</th>
+                <th>Endereço</th>
+                <th>Bairro</th>
+                <th>Cidade</th>
+                <th>Estado</th>
+                <th>CEP</th>
+                <th>Telefone</th>
+                <th>CPF</th>
+                <th>Curso</th>
+                <th style="width: 110px;">Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="aluno : ${alunos}">
+                <!-- Foto em formato circular na primeira coluna -->
+                <td>
+                    <img th:if="${aluno.fotoAluno != null}"
+                         th:src="@{/alunos/foto/{id}(id=${aluno.idAluno})}"
+                         class="profile-img" alt="Foto">
+                    <div th:unless="${aluno.fotoAluno != null}" class="no-photo">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </td>
+                <td th:text="${aluno.nomeAluno}"></td>
+                <td th:text="${aluno.enderecoAluno}"></td>
+                <td th:text="${aluno.bairroAluno}"></td>
+                <td th:text="${aluno.cidadeAluno}"></td>
+                <td th:text="${aluno.estadoAluno}"></td>
+                <td th:text="${aluno.cepAluno}"></td>
+                <td th:text="${aluno.telefoneAluno}"></td>
+                <td th:text="${aluno.cpfAluno}"></td>
+                <td th:text="${aluno.curso.nomeCurso}"></td>
+
+                <!-- Ações com Ícones -->
+                <td style="width: 110px;">
+                    <div class="actions-cell">
+                        <a th:href="@{/alunos/editar/{id}(id=${aluno.idAluno})}"
+                           class="btn-icon btn-edit" title="Editar">
+                            <i class="far fa-edit"></i>
+                        </a>
+                        <a th:href="@{/alunos/excluir/{id}(id=${aluno.idAluno})}"
+                           class="btn-delete-action"
+                           data-confirm-title="Excluir Aluno"
+                           data-confirm-message="Deseja realmente excluir este aluno?"
+                           onclick="abrirConfirmacao(this, event)">
+                            <i class="far fa-trash-alt"></i>
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(alunos)}">
+                <td colspan="11" class="empty-state">Nenhum aluno cadastrado ainda.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

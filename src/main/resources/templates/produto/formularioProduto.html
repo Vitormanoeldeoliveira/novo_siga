@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Cadastro de Produtos - Sistema Novo Siga</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link rel="stylesheet" th:href="@{/sidebar.css}">
+    <link rel="stylesheet" th:href="@{/produto/formularioProduto.css}"/>
+    <link rel="stylesheet" th:href="@{/cadastro.css}"/>
+</head>
+<body>
+
+<aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+<header th:replace="~{fragments/screenbar :: screenbar('Cadastro de produtos')}"></header>
+
+<div class="main-container">
+
+    <form th:action="@{/produtos/salvar}"
+          method="post"
+          th:object="${produto}"
+          enctype="multipart/form-data"
+          class="badge-form-container"
+          novalidate>
+        <input type="hidden" name="idProduto" th:field="*{idProduto}"/>
+
+        <div class="cards-wrapper">
+            <!-- LADO ESQUERDO: APENAS A FOTO CENTRALIZADA -->
+            <div class="card-face card-photo-only">
+                <label for="fotoInput" class="photo-upload-zone" title="Clique para selecionar uma imagem"
+                       th:classappend="${produto.fotoProduto != null} ? 'has-photo' : ''">
+                    <div class="photo-placeholder" id="placeholderContent">
+                        <i class="fas fa-camera photo-camera-icon"></i>
+                        <div>Adicionar Foto</div>
+                    </div>
+                    <img id="photoPreview" alt="Foto do Produto"
+                         th:if="${produto.fotoProduto != null}"
+                         th:src="@{/produtos/foto/{id}(id=${produto.idProduto})}"/>
+                    <img id="photoPreview" alt="Foto do Produto" th:unless="${produto.fotoProduto != null}"/>
+                </label>
+                <input type="file"
+                       id="fotoInput"
+                       name="foto"
+                       accept="image/*"
+                       onchange="previewImage(event)"/>
+            </div>
+
+            <!-- LADO DIREITO: DADOS DO PRODUTO -->
+            <div class="card-face card-fields-container">
+                <div class="fields-group-full">
+
+                    <!-- Descrição -->
+                    <div class="field-box">
+                        <label for="descricaoProduto">Descrição</label>
+                        <input type="text"
+                               id="descricaoProduto"
+                               th:field="*{descricaoProduto}"
+                               th:errorclass="input-error"
+                               maxlength="67"
+                               placeholder="Ex: Teclado Mecânico RGB"
+                               required/>
+                        <div class="error-message" th:if="${#fields.hasErrors('descricaoProduto')}">
+                            <span th:each="err : ${#fields.errors('descricaoProduto')}" th:text="${err}"></span>
+                        </div>
+                    </div>
+
+                    <!-- Marca -->
+                    <div class="field-box">
+                        <label for="marcaProduto">Marca</label>
+                        <input type="text"
+                               id="marcaProduto"
+                               th:field="*{marcaProduto}"
+                               th:errorclass="input-error"
+                               maxlength="20"
+                               placeholder="Ex: Logitech"
+                               required/>
+                        <div class="error-message" th:if="${#fields.hasErrors('marcaProduto')}">
+                            <span th:each="err : ${#fields.errors('marcaProduto')}" th:text="${err}"></span>
+                        </div>
+                    </div>
+
+                    <!-- Modelo -->
+                    <div class="field-box">
+                        <label for="modeloProduto">Modelo</label>
+                        <input type="text"
+                               id="modeloProduto"
+                               th:field="*{modeloProduto}"
+                               th:errorclass="input-error"
+                               maxlength="40"
+                               placeholder="Ex: G Pro X"
+                               required/>
+                        <div class="error-message" th:if="${#fields.hasErrors('modeloProduto')}">
+                            <span th:each="err : ${#fields.errors('modeloProduto')}" th:text="${err}"></span>
+                        </div>
+                    </div>
+
+                    <!-- Valor -->
+                    <div class="field-box">
+                        <label for="valorProduto">Valor (R$)</label>
+                        <input type="text"
+                               id="valorProduto"
+                               th:field="*{valorProduto}"
+                               th:errorclass="input-error"
+                               maxlength="12"
+                               placeholder="0,00"
+                               required/>
+                        <div class="error-message" th:if="${#fields.hasErrors('valorProduto')}">
+                            <span th:each="err : ${#fields.errors('valorProduto')}" th:text="${err}"></span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Ações do Formulário -->
+        <div class="form-actions">
+            <input type="submit" value="Salvar Produto" class="btn-action btn-primary"/>
+            <a th:href="@{/produtos/listar}" class="btn-action btn-cancel">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    function previewImage(event) {
+        const input = event.target;
+        const preview = document.getElementById('photoPreview');
+        const placeholder = document.getElementById('placeholderContent');
+
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+                placeholder.style.display = 'none';
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
+
+</body>
+</html>

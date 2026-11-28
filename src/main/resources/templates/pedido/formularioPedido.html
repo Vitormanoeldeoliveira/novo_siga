@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Pedidos - Sistema Novo Siga</title>
+    <!-- FontAwesome para os ícones (+, -, lixeira) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/sidebar.css}">
+    <link rel="stylesheet" th:href="@{/pedido/formularioPedido.css}">
+    <link rel="stylesheet" th:href="@{/tabelas.css}">
+    <link rel="stylesheet" th:href="@{/cadastro.css}">
+</head>
+<body>
+
+<aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+<header th:replace="~{fragments/screenbar :: screenbar('Cadastro de pedidos')}"></header>
+
+<div class="main-container">
+
+    <form class="badge-form-container" onsubmit="return false;" novalidate>
+        <div class="cards-wrapper">
+
+            <!-- LADO ESQUERDO: ETAPAS I E II -->
+            <div class="card-face card-left">
+                <!-- Seção I -->
+                <div class="section-group">
+                    <h2 class="section-title">I. IDENTIFICAÇÃO DO ALUNO</h2>
+                    <div class="field-box">
+                        <label for="alunoSelect">Aluno</label>
+                        <select id="alunoSelect" required>
+                            <option value="" disabled selected>Selecione o Aluno</option>
+                            <option th:each="aluno : ${alunos}"
+                                    th:value="${aluno.idAluno}"
+                                    th:text="${aluno.nomeAluno}">
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Seção II -->
+                <div class="section-group">
+                    <h2 class="section-title">II. ADICIONE PRODUTOS</h2>
+                    <div class="field-box">
+                        <label for="produtoSelect">Produto</label>
+                        <select id="produtoSelect">
+                            <option value="" disabled selected>Selecione o Produto</option>
+                            <option th:each="prod : ${produtos}"
+                                    th:value="${prod.idProduto}"
+                                    th:text="${prod.descricaoProduto}"
+                                    th:attr="data-nome=${prod.descricaoProduto},
+                                             data-preco=${prod.valorProduto},
+                                             data-foto=@{/produtos/foto/{id}(id=${prod.idProduto})}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Seletor de Quantidade Personalizado com Botões -->
+                    <div class="field-box">
+                        <label for="quantidade">Quantidade</label>
+                        <div class="custom-qty-wrapper">
+                            <button type="button" class="btn-step-qty" onclick="ajustarInputQtd(-1)" title="Diminuir">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <input type="number" id="quantidade" min="1" value="1">
+                            <button type="button" class="btn-step-qty" onclick="ajustarInputQtd(1)" title="Aumentar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-add-item" onclick="adicionarItem()">
+                        <i class="fas fa-plus"></i> Adicionar ao Pedido
+                    </button>
+                </div>
+            </div>
+
+            <!-- LADO DIREITO: TABELA E VALOR TOTAL -->
+            <div class="card-face card-right">
+                <h2 class="section-title">ITENS DO PEDIDO</h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th style="width: 55px;">Foto</th>
+                            <th>Produto</th>
+                            <th style="width: 110px;">Qtd</th>
+                            <th>Preço</th>
+                            <th>Subtotal</th>
+                            <th style="width: 50px;">Ação</th>
+                        </tr>
+                        </thead>
+                        <tbody id="tabela-itens">
+                        <tr id="empty-row">
+                            <td colspan="6" class="empty-state">Nenhum produto adicionado ao pedido</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Total do Pedido -->
+                <div class="total-container">
+                    <span class="total-label">Total do Pedido:</span>
+                    <span class="total-value">R$ <span id="totalPedido">0,00</span></span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Ações do Formulário -->
+        <div class="form-actions">
+            <button type="button" class="btn-action btn-primary" onclick="salvarPedido()">Confirmar e Salvar Pedido</button>
+            <a th:href="@{/home}" class="btn-action btn-cancel">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    let itens = [];
+
+    // Incrementa ou decrementa a quantidade no seletor personalizado
+    function ajustarInputQtd(delta) {
+        const input = document.getElementById("quantidade");
+        let val = parseInt(input.value) || 1;
+        val += delta;
+        if (val < 1) val = 1;
+        input.value = val;
+    }
+
+    function adicionarItem() {
+        const select = document.getElementById("produtoSelect");
+        const selectedOption = select.options[select.selectedIndex];
+        const quantidadeInput = parseInt(document.getElementById("quantidade").value);
+
+        if (!select.value || isNaN(quantidadeInput) || quantidadeInput <= 0) {
+            alert("Selecione um produto e informe uma quantidade válida!");
+            return;
+        }
+
+        const produtoId = selectedOption.value;
+        const nomeProduto = selectedOption.getAttribute("data-nome");
+        const preco = parseFloat(selectedOption.getAttribute("data-preco"));
+        const fotoUrl = selectedOption.getAttribute("data-foto");
+
+        const itemExistente = itens.find(item => item.produto.idProduto === produtoId);
+        if (itemExistente) {
+            itemExistente.quantidade += quantidadeInput;
+            itemExistente.subtotal = itemExistente.quantidade * itemExistente.preco;
+        } else {
+            itens.push({
+                produto: { idProduto: produtoId },
+                nomeProduto: nomeProduto,
+                foto: fotoUrl,
+                quantidade: quantidadeInput,
+                preco: preco,
+                subtotal: quantidadeInput * preco
+            });
+        }
+
+        // Reseta a seleção
+        select.selectedIndex = 0;
+        document.getElementById("quantidade").value = "1";
+        renderTabela();
+    }
+
+    function alterarQtd(index, delta) {
+        itens[index].quantidade += delta;
+
+        if (itens[index].quantidade <= 0) {
+            removerItem(index);
+            return;
+        }
+
+        itens[index].subtotal = itens[index].quantidade * itens[index].preco;
+        renderTabela();
+    }
+
+    function removerItem(index) {
+        itens.splice(index, 1);
+        renderTabela();
+    }
+
+    function formatarMoeda(valor) {
+        return (valor || 0).toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        });
+    }
+
+    function renderTabela() {
+        const tabela = document.getElementById("tabela-itens");
+        tabela.innerHTML = "";
+
+        if (itens.length === 0) {
+            tabela.innerHTML = `<tr id="empty-row"><td colspan="6" class="empty-state">Nenhum produto adicionado ao pedido</td></tr>`;
+            document.getElementById("totalPedido").innerText = "0,00";
+            return;
+        }
+
+        let total = 0;
+
+        itens.forEach((item, index) => {
+            total += item.subtotal;
+            tabela.innerHTML += `
+                <tr>
+                    <td>
+                        <img src="${item.foto}" alt="Foto" class="item-thumb" onerror="this.onerror=null; this.src=''; this.className='item-thumb-placeholder'; this.innerText='P';">
+                    </td>
+                    <td class="product-name-cell">${item.nomeProduto}</td>
+                    <td>
+                        <div class="quantity-controls">
+                            <button type="button" class="btn-qty" onclick="alterarQtd(${index}, -1)" title="Diminuir"><i class="fas fa-minus"></i></button>
+                            <span class="qty-number">${item.quantidade}</span>
+                            <button type="button" class="btn-qty" onclick="alterarQtd(${index}, 1)" title="Aumentar"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </td>
+                    <td>${formatarMoeda(item.preco)}</td>
+                    <td>${formatarMoeda(item.subtotal)}</td>
+                    <td>
+                        <button type="button" class="btn-delete-row" onclick="removerItem(${index})" title="Remover item">
+                            <i class="far fa-trash-alt"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+
+        // Formata o valor total com separador de milhar e decimal
+        document.getElementById("totalPedido").innerText = total.toLocaleString('pt-BR', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    function salvarPedido() {
+        const alunoId = document.getElementById("alunoSelect").value;
+
+        if (!alunoId) {
+            alert("Selecione um aluno antes de salvar o pedido!");
+            return;
+        }
+
+        if (itens.length === 0) {
+            alert("Adicione ao menos um produto ao pedido!");
+            return;
+        }
+
+        const pedido = {
+            aluno: { idAluno: alunoId },
+            itens: itens
+        };
+
+        fetch("/pedidos", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(pedido)
+        })
+            .then(res => {
+                if (res.ok) {
+                    alert("Pedido salvo com sucesso!");
+                    location.reload();
+                } else {
+                    alert("Erro ao salvar o pedido.");
+                }
+            })
+            .catch(err => {
+                alert("Erro de conexão ao salvar pedido.");
+                console.error(err);
+            });
+    }
+</script>
+</body>
+</html>

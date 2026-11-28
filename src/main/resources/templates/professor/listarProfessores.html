@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Professores</title>
+    <!-- FontAwesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link rel="stylesheet" th:href="@{/sidebar.css}">
+    <link rel="stylesheet" th:href="@{/professor/listarProfessores.css}"/>
+    <link rel="stylesheet" th:href="@{/tabelas.css}"/>
+</head>
+<body>
+
+<aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+<header th:replace="~{fragments/screenbar :: screenbar('Lista de professores')}"></header>
+<div th:replace="~{fragments/modal-confirmacao :: modalConfirmacao}"></div>
+
+<div class="container">
+    <!-- Topo alinhado à esquerda com o início da tabela -->
+    <div class="page-header">
+        <a th:href="@{/home}" class="btn-return" title="Voltar para a Home">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <a href="/professores/criar" class="btn-add" title="Cadastrar Novo Professor">
+            <i class="fas fa-plus"></i>
+        </a>
+    </div>
+
+    <!-- Tabela estilizada -->
+    <div class="table-card">
+        <table>
+            <thead>
+            <tr>
+                <th style="width: 70px;">Foto</th>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>RG</th>
+                <th>Telefone</th>
+                <th>Endereço</th>
+                <th>Graduação</th>
+                <th style="text-align: center; width: 100px;">Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="professor : ${professores}">
+                <!-- Foto em formato circular na primeira coluna -->
+                <td>
+                    <img th:if="${professor.fotoProfessor != null}"
+                         th:src="@{/professores/foto/{id}(id=${professor.idProfessor})}"
+                         class="profile-img" alt="Foto">
+                    <div th:unless="${professor.fotoProfessor != null}" class="no-photo">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </td>
+                <td th:text="${professor.nomeProfessor}"></td>
+                <td th:text="${professor.cpfProfessor}"></td>
+                <td th:text="${professor.rgProfessor}"></td>
+                <td th:text="${professor.telefoneProfessor}"></td>
+                <td th:text="${professor.enderecoProfessor}"></td>
+                <td th:text="${professor.graduacaoProfessor}"></td>
+
+                <!-- Ações com Ícones -->
+                <td>
+                    <div class="actions-cell">
+                        <a th:href="@{/professores/editar/{id}(id=${professor.idProfessor})}"
+                           class="btn-icon btn-edit" title="Editar">
+                            <i class="far fa-edit"></i>
+                        </a>
+                        <a th:href="@{/professores/excluir/{id}(id=${professor.idProfessor})}"
+                           class="btn-delete-action"
+                           data-confirm-title="Excluir Professor"
+                           data-confirm-message="Deseja realmente excluir este professor?"
+                           onclick="abrirConfirmacao(this, event)">
+                            <i class="far fa-trash-alt"></i>
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(professores)}">
+                <td colspan="8" class="empty-state">Nenhum professor cadastrado ainda.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,276 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f6f8;
+    color: #1a1a1a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    /* Centralização com compensação dos 250px da sidebar */
+    margin-left: var(--sidebar-offset);
+    width: calc(100% - 250px);
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+h1 {
+    color: #1a1a1a;
+    font-size: 2.3rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+    text-align: center;
+    width: 100%;
+}
+
+/* Destaque em vermelho institucional */
+h1 span {
+    color: #b30000;
+}
+
+.badge-form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.cards-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 24px;
+    width: 100%;
+}
+
+/* Base dos Cartões */
+.card-face {
+    background-color: #ffffff;
+    border: 6px solid #b30000;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    padding: 30px 24px;
+    position: relative;
+}
+
+/* LADO ESQUERDO: Card Exclusivo da Foto */
+.card-photo-only {
+    width: 320px;
+    min-width: 320px;
+    min-height: 520px;
+    justify-content: center;
+    align-items: center;
+}
+
+.photo-upload-zone {
+    width: 240px;
+    height: 320px;
+    border: 2.5px dashed #cbd5e1;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.25s ease;
+}
+
+.photo-upload-zone:hover {
+    border-color: #b30000;
+    background-color: #fdf2f2;
+}
+
+.photo-upload-zone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.photo-placeholder {
+    text-align: center;
+    color: #64748b;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 12px;
+}
+
+.photo-camera-icon {
+    font-size: 3.2rem;
+    color: #94a3b8;
+    margin-bottom: 14px;
+    display: block;
+}
+
+#fotoInput {
+    display: none;
+}
+
+/* LADO DIREITO: Card com os Campos */
+.card-fields-container {
+    flex: 1;
+    min-height: 520px;
+    justify-content: center;
+}
+
+.fields-group-full {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+}
+
+/* Caixas dos campos com labels flutuantes */
+.field-box {
+    position: relative;
+    width: 100%;
+}
+
+.field-box label {
+    position: absolute;
+    top: -9px;
+    left: 14px;
+    background: #ffffff;
+    padding: 0 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #2b2b2b;
+    z-index: 2;
+    white-space: nowrap;
+}
+
+input[type="text"] {
+    width: 100%;
+    height: 52px;
+    padding: 12px 16px;
+    font-size: 0.98rem;
+    border: 1.6px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]::placeholder {
+    color: #94a3b8;
+}
+
+input[type="text"]:focus {
+    border-color: #b30000;
+    box-shadow: 0 0 0 3px rgba(179, 0, 0, 0.16);
+}
+
+.input-error {
+    border-color: #b30000 !important;
+    background-color: #fff9f9 !important;
+}
+
+.error-message {
+    display: block;
+    color: #b30000 !important;
+    font-size: 0.72rem !important;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-top: 4px;
+    padding-left: 2px;
+    text-align: left;
+}
+
+.error-message span {
+    display: block;
+    color: #b30000 !important;
+}
+
+/* Botões de Ação Centralizados no Eixo do Formulário */
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+    width: 100%;
+}
+
+.btn-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 440px;
+    max-width: 100%;
+    height: 52px;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    text-align: center;
+    text-decoration: none;
+    margin: 0 auto;
+}
+
+.btn-action.btn-primary {
+    background-color: #b30000;
+    border: 1.5px solid #8c0000;
+    box-shadow: 0 4px 12px rgba(179, 0, 0, 0.22);
+}
+
+.btn-action.btn-primary:hover {
+    background-color: #8c0000;
+    box-shadow: 0 6px 16px rgba(140, 0, 0, 0.32);
+    transform: translateY(-2px);
+}
+
+.btn-action.btn-cancel {
+    background-color: #556980 !important;
+    border: 1.5px solid #405063 !important;
+    box-shadow: 0 4px 12px rgba(85, 105, 128, 0.2) !important;
+}
+
+.btn-action.btn-cancel:hover {
+    background-color: #405063 !important;
+    box-shadow: 0 6px 16px rgba(64, 80, 99, 0.3) !important;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 1100px) {
+    .cards-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+    .card-photo-only,
+    .card-fields-container {
+        width: 100%;
+        max-width: 580px;
+    }
+}

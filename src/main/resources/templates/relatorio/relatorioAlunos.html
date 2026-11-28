@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relatório de Alunos - Novo Siga</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" th:href="@{/sidebar.css}" />
+    <link rel="stylesheet" th:href="@{/relatorio/relatorioAlunos.css}" />
+    <link rel="stylesheet" th:href="@{/tabelas.css}" />
+</head>
+<body>
+<aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+<header th:replace="~{fragments/screenbar :: screenbar('Relatório de alunos')}"></header>
+<main class="report-page">
+    <div class="report-container">
+        <header class="page-header">
+            <a th:href="@{/home}" class="btn-return" aria-label="Voltar para a página inicial" title="Voltar">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            </a>
+            <p class="page-description">Consulte os dados dos alunos e exporte o relatório em PDF.</p>
+            <a th:href="@{/relatorios/alunos/pdf}" class="btn-action">
+                <i class="fas fa-file-pdf" aria-hidden="true"></i>Gerar PDF
+            </a>
+        </header>
+        <section class="table-card" aria-labelledby="table-heading">
+            <div class="table-summary">
+                <h2 id="table-heading">Alunos cadastrados</h2>
+                <span class="count-badge" th:text="${#lists.size(alunos)} + ' registro(s)'">0 registro(s)</span>
+            </div>
+            <div class="table-scroll">
+                <table class="report-table" aria-labelledby="table-heading">
+                    <thead><tr><th scope="col">Nome</th><th scope="col">CPF</th><th scope="col">Telefone</th></tr></thead>
+                    <tbody>
+                        <tr th:each="aluno : ${alunos}">
+                            <td th:text="${aluno.nomeAluno}"></td>
+                            <td th:text="${aluno.cpfAluno}"></td>
+                            <td th:text="${aluno.telefoneAluno}"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(alunos)}">
+                            <td colspan="3" class="empty-state">
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                                <strong>Nenhum registro encontrado</strong>
+                                <p>Cadastre um aluno para visualizar os dados neste relatório.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

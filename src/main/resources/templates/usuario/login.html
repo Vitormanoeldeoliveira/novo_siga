@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso ao Sistema - Sistema Novo Siga</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/usuario/login.css}" href="/usuario/login.css">
+</head>
+<body>
+
+<div class="login-split">
+    <section class="login-visual">
+        <img class="visual-photo" th:src="@{/img/fatec-campus.jpg}" src="/img/fatec-campus.jpg" alt="Campus de uma faculdade de tecnologia">
+        <div class="visual-shade"></div>
+        <div class="visual-brand">
+            <img th:src="@{/img/fatec-logo.png}" src="/img/fatec-logo.png" alt="Fatec — Faculdade de Tecnologia">
+        </div>
+        <div class="visual-copy">
+            <p class="visual-kicker">Novo Siga</p>
+            <h1>Gestão acadêmica da Faculdade de Tecnologia</h1>
+        </div>
+    </section>
+
+    <section class="login-panel">
+        <div class="panel-inner">
+            <header class="panel-header">
+                <p class="panel-kicker">Acesso</p>
+                <h2>Entrar no sistema</h2>
+                <p class="panel-lead">Use seu usuário e senha para continuar.</p>
+            </header>
+
+            <div class="alert-box alert-error" th:if="${param.error}">
+                <i class="fas fa-circle-exclamation"></i>
+                <span>Usuário ou senha inválidos. Verifique suas credenciais e tente novamente.</span>
+            </div>
+
+            <div class="alert-box alert-success" th:if="${param.logout}">
+                <i class="fas fa-circle-check"></i>
+                <span>Logout efetuado com sucesso. Até logo!</span>
+            </div>
+
+            <form th:action="@{/login}" method="post" class="login-form">
+                <div class="field-box">
+                    <label for="username">Usuário</label>
+                    <input type="text" id="username" name="username" placeholder="Digite seu login" autocomplete="username" required>
+                </div>
+
+                <div class="field-box">
+                    <label for="password">Senha</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" placeholder="Digite sua senha" autocomplete="current-password" required>
+                        <button type="button" id="toggleLoginPasswordBtn" class="toggle-password-btn" aria-label="Mostrar ou ocultar senha">
+                            <i class="fas fa-eye" id="toggleLoginPasswordIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-action">Entrar</button>
+                    <a th:href="@{/novosiga}" class="btn-ghost">Voltar</a>
+                </div>
+            </form>
+
+            <p class="footer-links">
+                <span>Ainda não possui acesso?</span>
+                <a th:href="@{/usuarios/criar}">Cadastre-se aqui</a>
+            </p>
+        </div>
+    </section>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const passwordInput = document.getElementById("password");
+        const toggleBtn = document.getElementById("toggleLoginPasswordBtn");
+        const toggleIcon = document.getElementById("toggleLoginPasswordIcon");
+
+        toggleBtn.addEventListener("click", () => {
+            const isPassword = passwordInput.type === "password";
+            passwordInput.type = isPassword ? "text" : "password";
+            toggleIcon.classList.toggle("fa-eye", !isPassword);
+            toggleIcon.classList.toggle("fa-eye-slash", isPassword);
+        });
+    });
+</script>
+</body>
+</html>
